@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* Zerowave on a computer (SDL3): the card in a window three times its size, the computer's keyboard as the
  * CardputerZero's, by position (the keys where they are on a US keyboard, whatever the layout): the letters, the
- * digits, BACKSPACE ENTER TAB ESC SPACE as they are; SHIFT CTRL as they are; ALT is Option, FN is Command, SYM the key
- * left of 1 (` or <); the arrows and F1-F4 as fn + F X Z C and fn + 1-4 send them on the device. */
+ * digits, BACKSPACE ENTER TAB ESC SPACE as they are; SHIFT CTRL as they are; ALT is Option, FN is Command, and the key
+ * left of 1 (` or <) is fn + H, the key map; the arrows and F1-F4 as fn + F X Z C and fn + 1-4 send them on the device. */
 #include <SDL3/SDL.h>
 #include <stdio.h>
 #include <string.h>
@@ -78,7 +78,7 @@ static int key_of(SDL_Scancode sc)
         {SDL_SCANCODE_1, K_1}, {SDL_SCANCODE_2, K_2}, {SDL_SCANCODE_3, K_3}, {SDL_SCANCODE_4, K_4},
         {SDL_SCANCODE_5, K_5}, {SDL_SCANCODE_6, K_6}, {SDL_SCANCODE_7, K_7}, {SDL_SCANCODE_8, K_8},
         {SDL_SCANCODE_9, K_9}, {SDL_SCANCODE_0, K_0}, {SDL_SCANCODE_BACKSPACE, K_BKSP},
-        {SDL_SCANCODE_GRAVE, K_SYM}, {SDL_SCANCODE_NONUSBACKSLASH, K_SYM},
+        {SDL_SCANCODE_GRAVE, K_HELP}, {SDL_SCANCODE_NONUSBACKSLASH, K_HELP},
         {SDL_SCANCODE_Q, K_Q}, {SDL_SCANCODE_W, K_W}, {SDL_SCANCODE_E, K_E}, {SDL_SCANCODE_R, K_R},
         {SDL_SCANCODE_T, K_T}, {SDL_SCANCODE_Y, K_Y}, {SDL_SCANCODE_U, K_U}, {SDL_SCANCODE_I, K_I},
         {SDL_SCANCODE_O, K_O}, {SDL_SCANCODE_P, K_P},

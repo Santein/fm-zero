@@ -23,11 +23,11 @@ What is Zerowave's own is the face around it. The FM-1 has a square screen, a pa
 CardputerZero has a 320 x 170 strip and a 46-key keyboard. So every synth is a **card**: its own screen on the left,
 brought to 170 x 170, a perforation, then the **stub**: the synth's name and sound, its pages on Z to M with the one
 open lit, its four knobs on the number keys with a light that follows each turn, and the keyboard as a strip of
-punched holes, one punched for every note held. Hold **SYM** and the whole keyboard is drawn, with what every key
+punched holes, one punched for every note held. Press **FN + H** and the whole keyboard is drawn, with what every key
 does in that synth.
 
 <p align="center">
-  <img src="docs/media/keys.png" alt="SYM held: the CardputerZero's keyboard drawn with what each key does in EFFIN GUITARS">
+  <img src="docs/media/keys.png" alt="FN + H: the CardputerZero's keyboard drawn with what each key does in EFFIN GUITARS">
 </p>
 
 ## The synths
@@ -51,15 +51,15 @@ synths of fm1-dock's catalog.
 | `CTRL` `ALT` | octave down, up |
 | `SPACE` `BKSP` `ENTER` `TAB` | PLAY, REC, SAVE, SEL: what each does in the synth is on the key map |
 | `ESC` | HOME; held a second, back to the deck |
-| `SYM` held | the key map |
+| `FN` + `H` | the key map, on and off (`FN` and `SYM` are layers the keyboard keeps to itself: `FN` + `1`-`4` reach a program as F1-F4) |
 | `FN` + `S D` | volume |
 
 `zerowave` opens the **deck**: one synth a card, left and right (or `Z` `C`) to deal the next, `ENTER` to play it.
 `zerowave effin` opens a synth directly. What a synth saves (its settings, its user presets) is kept in
 `~/.local/share/zerowave/<synth>/`.
 
-On a computer the simulator takes the same keys by position: Option is `ALT`, Command is `FN`, the key left of 1 is
-`SYM`.
+On a computer the simulator takes the same keys by position: Option is `ALT`, F1-F4 are `FN` + `1`-`4`, the key left
+of 1 is `FN` + `H`.
 
 ## Installing it
 
@@ -121,9 +121,8 @@ and nothing else of it at the same time, as in the FM-1's audio interrupt; `draw
 ## Status
 
 Built and checked on the simulator and headless, in macOS and in arm64 Linux, and on a CardputerZero: there EFFIN
-GUITARS renders 16 s in 1.8 s, about a ninth of one core. Its screen (fbdev, 320 x 170, 16 bits) and sound (ALSA's
-default, PipeWire) are as `plat_cp0.c` expects; what its `SYM` and `FN` send is still being learned
-(`ZEROWAVE_KEYS=1` logs every key code).
+GUITARS renders 16 s in 1.8 s, about a ninth of one core. Its screen (fbdev, 320 x 170, 16 bits), its speaker (ALSA's default,
+PipeWire) and its keyboard are as `plat_cp0.c` expects.
 
 ## Credits and licences
 

@@ -4,14 +4,14 @@
  * The card: the synth's own screen on the left (its 240 x 240 brought to 170 x 170), then a perforation, then the
  * stub: the synth's name and the sound playing, the page row (Z X C V B N M) with the page open, its four knobs on
  * the number keys with a light that follows each turn, and the keyboard as a strip of punched holes, one per note
- * key, punched while it is held. Hold SYM: the whole keyboard drawn with what every key does in this synth.
+ * key, punched while it is held. FN + H: the whole keyboard drawn with what every key does in this synth.
  *
  * The keys (the CardputerZero's own rows):
  *   1 2 / 3 4 / 5 6 / 7 8   KNOB1..4 down / up (held: they keep turning, faster; SHIFT: five clicks a step)
- *   9 0                     PRESETS down / up        FN + 1 2 / 3 4: SELECT / ALGORITHM
+ *   9 0                     PRESETS down / up        FN + 1 2 / 3 4 (F1-F4): SELECT / ALGORITHM
  *   A W S E D F T G Y H U J K O L P    the notes, C to D# an octave and a half up, black keys on the row above
  *   Z X C V B N M           the synth's pages        CTRL ALT: OCT- OCT+
- *   SPACE PLAY · BKSP REC · ENTER SAVE · TAB SEL · ESC HOME (held: back to the deck) · SYM held: the key map */
+ *   SPACE PLAY · BKSP REC · ENTER SAVE · TAB SEL · ESC HOME (held: back to the deck) · FN + H: the key map, on and off */
 #include <stdio.h>
 #include <string.h>
 #include <strings.h>
@@ -30,6 +30,7 @@ static int page = -1;                           /* the page last opened, -1 none
 static int oct;                                 /* the host's octave, for synths that leave the keys to it */
 static uint8_t held[K_COUNT];
 static int want_library;
+static int show_map;                            /* fn + H: the key map over the card */
 static uint32_t esc_at;
 static int esc_down;
 
@@ -123,6 +124,11 @@ void shell_key(int key, int down)
     if (down && held[key])                      /* the keyboard's own repeat: ours is spins[] */
         return;
     held[key] = (uint8_t)down;
+    if (key == K_HELP || (show_map && key == K_ESC)) {   /* the key map: on and off (ESC only closes it) */
+        if (down)
+            show_map = key == K_HELP ? !show_map : 0;
+        return;
+    }
     if ((enc = spin_of(key, &dir)) >= 0) {
         if (down) {
             turn(enc, dir * (held[K_SHIFT] ? 5 : 1));
@@ -241,7 +247,7 @@ void shell_paint(uint16_t *fb, uint32_t ms)
     int x0 = 180, w = ZW_W - x0 - 4, i, y;
     char buf[48];
     now = ms;
-    if (held[K_SYM]) {
+    if (show_map) {
         paint_map(fb, accent);
         return;
     }
@@ -308,7 +314,7 @@ void shell_paint(uint16_t *fb, uint32_t ms)
     else
         snprintf(buf, sizeof buf, "OCT %+d", oct);
     zd_text(fb, x0, 160, 1, buf, DIM);
-    snprintf(buf, sizeof buf, "SYM KEYS");
+    snprintf(buf, sizeof buf, "FN+H KEYS");
     zd_text(fb, x0 + w - zd_text_w(1, buf), 160, 1, buf, DIM);
 }
 
@@ -325,7 +331,7 @@ static void paint_map(uint16_t *fb, uint16_t accent)
     int r, c, kw = 29, kh = 29, y0 = 36;
     zd_fill(fb, 0, 0, ZW_W, ZW_H, INK);
     zd_text(fb, 4, 4, 1, card ? card->title : "ZEROWAVE", accent);
-    zd_text(fb, 4, 14, 1, "ESC HOME, HELD: THE DECK", DIM);
+    zd_text(fb, 4, 14, 1, "ESC HOME, HELD: THE DECK. FN+H: CLOSE", DIM);
     zd_text(fb, ZW_W - 4 - zd_text_w(1, "TAB"), 4, 1, "TAB", DIM);
     zd_text(fb, ZW_W - 4 - zd_text_w(1, card && card->sel[0] ? card->sel : "SEL"), 14, 1,
             card && card->sel[0] ? card->sel : "SEL", PAPER);
@@ -355,8 +361,7 @@ static void paint_map(uint16_t *fb, uint16_t accent)
                 case K_CTRL: a = "OCT"; b = "-"; break;
                 case K_ALT: a = "OCT"; b = "+"; break;
                 case K_SHIFT: a = "FAST"; break;
-                case K_FN: a = "FN"; b = "1-4"; break;
-                case K_SYM: a = "KEYS"; bg = accent; fg = INK; break;
+                case K_FN: a = "FN"; b = "+H"; bg = accent; fg = INK; break;
                 default: bg = INK; break;
                 }
             zd_fill(fb, x, y, kw - 2, kh - 2, bg);

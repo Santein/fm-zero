@@ -24,7 +24,7 @@ static const char *const KEY_NAMES[K_COUNT] = {
     "SYM", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P",
     "SHIFT", "A", "S", "D", "F", "G", "H", "J", "K", "L", "ENTER",
     "FN", "CTRL", "ALT", "Z", "X", "C", "V", "B", "N", "M", "SPACE",
-    "ESC", "TAB", "UP", "DOWN", "LEFT", "RIGHT", "VOLUP", "VOLDN", "F1", "F2", "F3", "F4"};
+    "ESC", "TAB", "UP", "DOWN", "LEFT", "RIGHT", "VOLUP", "VOLDN", "F1", "F2", "F3", "F4", "HELP"};
 
 static char root[PATH_MAX], self[PATH_MAX];
 static uint16_t screen[ZW_W * ZW_H];

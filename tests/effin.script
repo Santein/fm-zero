@@ -25,7 +25,7 @@
 12600 down J
 13400 shot lick
 13600 up J
-14000 down SYM
-14100 shot keys
-14200 up SYM
+14000 tap HELP
+14200 shot keys
+14300 tap HELP
 16000 end

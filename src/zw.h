@@ -41,7 +41,9 @@ enum {                                          /* keys as the shell knows them:
     K_ESC, K_TAB,
     K_UP, K_DOWN, K_LEFT, K_RIGHT,              /* fn + F X Z C, when the keyboard sends them as arrows */
     K_VOLUP, K_VOLDN,                           /* fn + D S */
-    K_F1, K_F2, K_F3, K_F4,                     /* fn + 1 2 3 4, when the keyboard sends them as F keys */
+    K_F1, K_F2, K_F3, K_F4,                     /* fn + 1 2 3 4: the keyboard sends them as F keys */
+    K_HELP,                                     /* fn + H (SYM and FN themselves never reach a program: the driver keeps
+                                                 * them, as layers) */
     K_COUNT
 };
 typedef void (*plat_audio_fn)(int16_t *lr, uint32_t frames);

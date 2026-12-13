@@ -148,16 +148,17 @@ static int key_of(int code)
     case KEY_A: return K_A; case KEY_S: return K_S; case KEY_D: return K_D; case KEY_F: return K_F;
     case KEY_G: return K_G; case KEY_H: return K_H; case KEY_J: return K_J; case KEY_K: return K_K;
     case KEY_L: return K_L; case KEY_ENTER: case KEY_KPENTER: return K_ENTER;
-    case KEY_FN: case KEY_LEFTMETA: case KEY_RIGHTMETA: return K_FN;
+    case KEY_DVD: case KEY_FN: return K_FN;
     case KEY_LEFTCTRL: case KEY_RIGHTCTRL: return K_CTRL;
     case KEY_LEFTALT: return K_ALT;
-    case KEY_RIGHTALT: case KEY_COMPOSE: case KEY_GRAVE: return K_SYM;
+    case KEY_CD: return K_SYM;                  /* (the driver keeps SYM and FN as layers: in case one comes through) */
     case KEY_Z: return K_Z; case KEY_X: return K_X; case KEY_C: return K_C; case KEY_V: return K_V;
     case KEY_B: return K_B; case KEY_N: return K_N; case KEY_M: return K_M; case KEY_SPACE: return K_SPACE;
     case KEY_ESC: return K_ESC; case KEY_TAB: return K_TAB;
     case KEY_UP: return K_UP; case KEY_DOWN: return K_DOWN; case KEY_LEFT: return K_LEFT; case KEY_RIGHT: return K_RIGHT;
     case KEY_VOLUMEUP: return K_VOLUP; case KEY_VOLUMEDOWN: return K_VOLDN;
     case KEY_F1: return K_F1; case KEY_F2: return K_F2; case KEY_F3: return K_F3; case KEY_F4: return K_F4;
+    case KEY_HELP: return K_HELP;
     default: return K_NONE;
     }
 }
