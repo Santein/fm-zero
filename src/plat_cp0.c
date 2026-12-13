@@ -1,10 +1,14 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* Zerowave on the CardputerZero (Linux on its Raspberry Pi CM0): the screen through fbdev (/dev/fb0, the ST7789's
  * 320 x 170; 16 or 32 bits a pixel, either way round), the keyboard through evdev (every input device with letter
- * keys, grabbed while Zerowave runs so the launcher behind does not take them too), the sound through ALSA from a
- * thread of its own, 256 frames a period as the FM-1 renders them.
+ * keys), the sound through ALSA from a thread of its own, 256 frames a period as the FM-1 renders them.
+ *
+ * Zerowave is meant to be started by the launcher (APPLaunch), which shares the keyboard with the program it starts
+ * and pauses itself meanwhile: then the keyboard is not grabbed. Started any other way (over ssh), the launcher would
+ * go on behind it, taking the keys too and, seeing none, turning the screen off: ZEROWAVE_GRAB=1 grabs the keyboard,
+ * and either way the backlight is kept on while Zerowave runs and put back as it was when it ends.
  *   ZEROWAVE_FB=/dev/fbN       another framebuffer        ZEROWAVE_PCM=hw:0,0   another ALSA device
- *   ZEROWAVE_KEYS=1            print every key code read (to learn a keyboard) */
+ *   ZEROWAVE_KEYS=1            print every key code read (to learn a keyboard)    ZEROWAVE_GRAB=1   grab it */
 #include <alsa/asoundlib.h>
 #include <dirent.h>
 #include <errno.h>
@@ -28,7 +32,40 @@ static size_t fb_size;
 static struct fb_var_screeninfo vi;
 static struct fb_fix_screeninfo fi;
 static int kbd[8], n_kbd;
-static int show_keys;
+static int show_keys, grab;
+#define BACKLIGHT "/sys/class/backlight/backlight/brightness"
+static int light_was = -1;                      /* the backlight as Zerowave found it */
+static uint32_t light_checked;
+
+static int light_read(void)
+{
+    FILE *f = fopen(BACKLIGHT, "r");
+    int v = -1;
+    if (f) {
+        if (fscanf(f, "%d", &v) != 1)
+            v = -1;
+        fclose(f);
+    }
+    return v;
+}
+static void light_write(int v)
+{
+    FILE *f = fopen(BACKLIGHT, "w");
+    if (f) {
+        fprintf(f, "%d", v);
+        fclose(f);
+    }
+}
+/* the screen stays lit while Zerowave runs: whatever turns it off (an idle timer) is undone within a second */
+static void light_keep(void)
+{
+    uint32_t now = plat_ms();
+    if (now - light_checked < 1000u)
+        return;
+    light_checked = now;
+    if (light_read() == 0)
+        light_write(light_was > 0 ? light_was : 100);
+}
 
 static int open_fb(void)
 {
@@ -76,8 +113,9 @@ static void open_keys(void)
         if (has_key(fd, KEY_A) && has_key(fd, KEY_Z)) {
             char name[128] = "";
             ioctl(fd, EVIOCGNAME(sizeof name), name);
-            ioctl(fd, EVIOCGRAB, 1);
-            fprintf(stderr, "zerowave: keys from %s (%s)\n", path, name);
+            if (grab && ioctl(fd, EVIOCGRAB, 1))
+                fprintf(stderr, "zerowave: %s is grabbed by another program\n", path);
+            fprintf(stderr, "zerowave: keys from %s (%s)%s\n", path, name, grab ? ", grabbed" : "");
             kbd[n_kbd++] = fd;
         } else
             close(fd);
@@ -89,6 +127,10 @@ int plat_init(const char *title)
 {
     (void)title;
     show_keys = getenv("ZEROWAVE_KEYS") != 0;
+    grab = getenv("ZEROWAVE_GRAB") != 0;
+    light_was = light_read();
+    if (light_was == 0)
+        light_write(100);
     open_keys();
     if (!n_kbd)
         fprintf(stderr, "zerowave: no keyboard found in /dev/input (is this user in the input group?)\n");
@@ -98,8 +140,11 @@ int plat_init(const char *title)
 void plat_quit(void)
 {
     int i;
+    if (light_was >= 0)
+        light_write(light_was > 0 ? light_was : 100);
     for (i = 0; i < n_kbd; i++) {
-        ioctl(kbd[i], EVIOCGRAB, 0);
+        if (grab)
+            ioctl(kbd[i], EVIOCGRAB, 0);
         close(kbd[i]);
     }
     n_kbd = 0;
@@ -166,6 +211,7 @@ static int key_of(int code)
 int plat_poll(int *key, int *down)
 {
     int i;
+    light_keep();
     for (i = 0; i < n_kbd; i++) {
         struct input_event ev;
         while (read(kbd[i], &ev, sizeof ev) == (ssize_t)sizeof ev) {
