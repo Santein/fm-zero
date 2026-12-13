@@ -63,15 +63,22 @@ On a computer the simulator takes the same keys by position: Option is `ALT`, Co
 
 ## Installing it
 
-From a build (below), copy the package to the CardputerZero and install it with apt:
+Over SSH, from a checkout (the host as in your `~/.ssh/config`):
 
 ```sh
-scp dist/zerowave_0.1.0_arm64.deb <user>@<cardputer>:
-ssh <user>@<cardputer> sudo apt install ./zerowave_0.1.0_arm64.deb
+tools/cp0-install.sh cardputer
 ```
 
-Zerowave then appears in the launcher. It needs to read `/dev/input` and write `/dev/fb0`: the user the launcher runs
-it as should be in the `input` and `video` groups.
+It builds for the device if needed and copies the program, its synths and cards to `~/.local/opt/zerowave`, no root
+needed: an update is the same command. Once, on the CardputerZero, put it in the launcher:
+
+```sh
+sudo sh ~/.local/opt/zerowave/zerowave-launch --install
+```
+
+Or as a package: `make deb`, then `sudo apt install ./zerowave_<version>_arm64.deb` on the device. Either way the
+user it runs as needs the `input` and `video` groups (the CardputerZero's own user has them). What it prints goes to
+`~/.cache/zerowave.log`.
 
 ## Building it
 
@@ -113,9 +120,10 @@ and nothing else of it at the same time, as in the FM-1's audio interrupt; `draw
 
 ## Status
 
-Built and checked on the simulator and headless, in macOS and in arm64 Linux. Not yet run on a CardputerZero: the
-keyboard's `SYM` and `FN` key codes are a guess (`ZEROWAVE_KEYS=1 zerowave` prints every code read), and so is the
-framebuffer's format (it takes 16 or 32 bits, either way round). Reports from the device are welcome.
+Built and checked on the simulator and headless, in macOS and in arm64 Linux, and on a CardputerZero: there EFFIN
+GUITARS renders 16 s in 1.8 s, about a ninth of one core. Its screen (fbdev, 320 x 170, 16 bits) and sound (ALSA's
+default, PipeWire) are as `plat_cp0.c` expects; what its `SYM` and `FN` send is still being learned
+(`ZEROWAVE_KEYS=1` logs every key code).
 
 ## Credits and licences
 

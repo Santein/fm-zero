@@ -14,7 +14,7 @@ mkdir -p "$PKG/DEBIAN" "$PKG/usr/lib/zerowave" "$PKG/usr/bin" "$PKG/usr/share/AP
          "$PKG/usr/share/APPLaunch/share/images" "$PKG/usr/share/doc/zerowave"
 cp -r build/cp0/zerowave build/cp0/mods build/cp0/cards "$PKG/usr/lib/zerowave/"
 ln -s ../lib/zerowave/zerowave "$PKG/usr/bin/zerowave"
-cp assets/zerowave.png "$PKG/usr/share/APPLaunch/share/images/zerowave.png"
+cp assets/zerowave.png "$PKG/usr/share/APPLaunch/share/images/zerowave_100.png"
 cp README.md LICENSE "$PKG/usr/share/doc/zerowave/"
 cat > "$PKG/usr/share/APPLaunch/applications/zerowave.desktop" <<EOF
 [Desktop Entry]
@@ -22,7 +22,7 @@ Type=Application
 Name=Zerowave
 Comment=FM-1 synths, in your pocket
 Exec=/usr/bin/zerowave
-Icon=share/images/zerowave.png
+Icon=share/images/zerowave_100.png
 Terminal=false
 Categories=AudioVideo;Audio;
 StartupNotify=false
