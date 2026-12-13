@@ -1,0 +1,6 @@
+[submodule "vendor/fm1-dock"]
+	path = vendor/fm1-dock
+	url = https://github.com/joakimeriksson/fm1-dock
+[submodule "instruments/effin"]
+	path = instruments/effin
+	url = https://github.com/Santein/fm1-effin
