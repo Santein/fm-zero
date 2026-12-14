@@ -20,7 +20,7 @@
   <img src="https://img.shields.io/badge/simulator-macOS%20%C2%B7%20Linux%20(SDL3)-black" alt="Simulator on macOS and Linux">
 </p>
 
-https://github.com/user-attachments/assets/dae45417-8318-4895-9bfd-f861b3235109
+https://github.com/user-attachments/assets/846c7199-dc09-4b6c-b39e-4b8ec3ade968
 
 *FM-Zero filmed itself for the video above (`tools/film.py`): every frame is what the CardputerZero's screen shows,
 every sound what its speaker plays. Nothing was filmed off a device and nothing was touched up.*
