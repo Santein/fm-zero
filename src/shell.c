@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* Zerowave's face for a synth, on the CardputerZero's 320 x 170, and its keys.
+/* FM-Zero's face for a synth, on the CardputerZero's 320 x 170, and its keys.
  *
  * The card: the synth's own screen on the left (its 240 x 240 brought to 170 x 170), then a perforation, then the
  * stub: the synth's name and the sound playing, the page row (Z X C V B N M) with the page open, its four knobs on
@@ -93,7 +93,7 @@ static void page_keep(void)
 {
     char path[600];
     FILE *f;
-    snprintf(path, sizeof path, "%s/zerowave-page", host_data_dir());
+    snprintf(path, sizeof path, "%s/fm-zero-page", host_data_dir());
     if ((f = fopen(path, "w"))) {
         fprintf(f, "%d\n", page);
         fclose(f);
@@ -104,7 +104,7 @@ static int page_kept(void)
     char path[600];
     FILE *f;
     int p = -1;
-    snprintf(path, sizeof path, "%s/zerowave-page", host_data_dir());
+    snprintf(path, sizeof path, "%s/fm-zero-page", host_data_dir());
     if ((f = fopen(path, "r"))) {
         if (fscanf(f, "%d", &p) != 1)
             p = -1;
@@ -369,7 +369,7 @@ static void paint_map(uint16_t *fb, uint16_t accent)
                                          "C", "C#", "D", "D#"};
     int r, c, kw = 29, kh = 29, y0 = 36;
     zd_fill(fb, 0, 0, ZW_W, ZW_H, INK);
-    zd_text(fb, 4, 4, 1, card ? card->title : "ZEROWAVE", accent);
+    zd_text(fb, 4, 4, 1, card ? card->title : "FM-ZERO", accent);
     zd_text(fb, 4, 14, 1, "ESC HOME, HELD: THE DECK. FN+H: CLOSE", DIM);
     zd_text(fb, ZW_W - 4 - zd_text_w(1, "TAB"), 4, 1, "TAB", DIM);
     zd_text(fb, ZW_W - 4 - zd_text_w(1, card && card->sel[0] ? card->sel : "SEL"), 14, 1,

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* Zerowave on a computer (SDL3): the card in a window three times its size, the computer's keyboard as the
+/* FM-Zero on a computer (SDL3): the card in a window three times its size, the computer's keyboard as the
  * CardputerZero's, by position (the keys where they are on a US keyboard, whatever the layout): the letters, the
  * digits, BACKSPACE ENTER TAB ESC SPACE as they are; SHIFT CTRL as they are; ALT is Option, FN is Command, and the key
  * left of 1 (` or <) is fn + H, the key map; the arrows and F1-F4 as fn + F X Z C and fn + 1-4 send them on the device. */
@@ -20,10 +20,10 @@ int plat_init(const char *title)
 {
     char t[96];
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO)) {
-        fprintf(stderr, "zerowave: %s\n", SDL_GetError());
+        fprintf(stderr, "fm-zero: %s\n", SDL_GetError());
         return -1;
     }
-    snprintf(t, sizeof t, "Zerowave · %s", title);
+    snprintf(t, sizeof t, "FM-Zero · %s", title);
     if (!SDL_CreateWindowAndRenderer(t, ZW_W * SCALE, ZW_H * SCALE, 0, &win, &ren))
         return -1;
     tex = SDL_CreateTexture(ren, SDL_PIXELFORMAT_RGB565, SDL_TEXTUREACCESS_STREAMING, ZW_W, ZW_H);
@@ -133,5 +133,5 @@ void plat_exec(const char *self, const char *arg)
 {
     char *argv[3] = {(char *)self, (char *)arg, 0};
     execv(self, argv);
-    perror("zerowave");
+    perror("fm-zero");
 }

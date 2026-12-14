@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* Zerowave's own drawing on the CardputerZero's 320 x 170: rectangles, rules, perforations, a 5 x 7 font (upper case,
+/* FM-Zero's own drawing on the CardputerZero's 320 x 170: rectangles, rules, perforations, a 5 x 7 font (upper case,
  * a pixel between letters), and the synth's 240 x 240 screen brought down to the card by area averaging, so its
  * pictures keep their detail and its text stays readable rather than losing every third line. */
 #include <string.h>

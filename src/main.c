@@ -1,17 +1,17 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* Zerowave.
- *   zerowave              the deck: pick a synth
- *   zerowave <synth>      play it (ESC held a second: back to the deck)
- *   zerowave --deck-shot <out.ppm>   the deck's first card, into a picture
- *   zerowave --render <synth> <script> <out.wav> [shots dir]
+/* FM-Zero.
+ *   fm-zero              the deck: pick a synth
+ *   fm-zero <synth>      play it (ESC held a second: back to the deck)
+ *   fm-zero --deck-shot <out.ppm>   the deck's first card, into a picture
+ *   fm-zero --render <synth> <script> <out.wav> [shots dir]
  *                         play a script without a screen or a sound card, as fast as it renders: the sound into a WAV,
  *                         the card (320 x 170) into PPMs where the script says `shot NAME`. A script's lines:
  *                         `<ms> down|up <KEY>`, `<ms> tap <KEY>`, `<ms> midi 90 3c 64`, `<ms> shot <name>`, `<ms> end`;
- *                         KEY as below (A, 1, SPACE, ESC ...). With ZEROWAVE_FILM=<dir>, every frame too, 30 a
+ *                         KEY as below (A, 1, SPACE, ESC ...). With FMZERO_FILM=<dir>, every frame too, 30 a
  *                         second, into <dir>/f00000.ppm ... (the README's film is made of them: tools/film.py)
- *   zerowave --deck-film <script> <dir>
+ *   fm-zero --deck-film <script> <dir>
  *                         the deck, played from a script of `<ms> tap <KEY>` lines, filmed the same way
- * The synths are in <root>/mods/<synth>.so, their cards in <root>/cards; root is ZEROWAVE_ROOT, or where this program is. */
+ * The synths are in <root>/mods/<synth>.so, their cards in <root>/cards; root is FMZERO_ROOT, or where this program is. */
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -35,7 +35,7 @@ static uint16_t screen[ZW_W * ZW_H];
 static void find_root(const char *argv0)
 {
     char exe[PATH_MAX], *slash;
-    const char *env = getenv("ZEROWAVE_ROOT");
+    const char *env = getenv("FMZERO_ROOT");
     if (env && *env) {
         snprintf(root, sizeof root, "%s", env);
     }
@@ -107,7 +107,7 @@ static int key_named(const char *s)
     return K_NONE;
 }
 
-/* ZEROWAVE_FILM: the screen as it is shown, 30 frames a second of the sound's time */
+/* FMZERO_FILM: the screen as it is shown, 30 frames a second of the sound's time */
 static const char *film_dir;
 static unsigned film_n;
 static void film_frame(void)
@@ -141,11 +141,11 @@ static int render(const char *id, const char *script, const char *wav, const cha
     uint32_t next_draw = 0;
     int16_t buf[ZW_BLOCK * 2];
     if (!in || !out) {
-        fprintf(stderr, "zerowave: cannot open %s or %s\n", script, wav);
+        fprintf(stderr, "fm-zero: cannot open %s or %s\n", script, wav);
         return 1;
     }
     host_set_clock(render_ms);
-    film_dir = getenv("ZEROWAVE_FILM");
+    film_dir = getenv("FMZERO_FILM");
     if (film_dir && !*film_dir)
         film_dir = 0;
     if (open_synth(id, c))
@@ -209,11 +209,11 @@ static int play(const char *id)
     card_t *c = calloc(1, sizeof *c);
     uint32_t last_draw = 0;
     int key, down, first = 1;
-    if (plat_init(c ? id : "zerowave") || open_synth(id, c))
+    if (plat_init(c ? id : "fm-zero") || open_synth(id, c))
         return 1;
     shell_open(c);
     if (plat_audio(audio))
-        fprintf(stderr, "zerowave: no sound\n");
+        fprintf(stderr, "fm-zero: no sound\n");
     for (;;) {
         uint32_t ms = plat_ms();
         while (plat_poll(&key, &down)) {
@@ -248,7 +248,7 @@ static int play(const char *id)
 static int deck(void)
 {
     int key, down;
-    if (plat_init("zerowave"))
+    if (plat_init("fm-zero"))
         return 1;
     library_open(root);
     for (;;) {
@@ -318,7 +318,7 @@ int main(int argc, char **argv)
     if (argc >= 2 && argv[1][0] != '-')
         return play(argv[1]);
     if (argc >= 2) {
-        fprintf(stderr, "usage: zerowave [synth] | --render synth script out.wav [shots]\n");
+        fprintf(stderr, "usage: fm-zero [synth] | --render synth script out.wav [shots]\n");
         return 2;
     }
     return deck();

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""The README's film, docs/media/zerowave.mp4: Zerowave filmed by itself, headless (ZEROWAVE_FILM, --deck-film), every
-synth on its real sound, with a line under the screen saying what the keys do, in Zerowave's own 5x7 letters.
-   make && python3 tools/film.py [out.mp4]          (ffmpeg and Pillow; build/sim's zerowave)"""
+"""The README's film, docs/media/fm-zero.mp4: FM-Zero filmed by itself, headless (FMZERO_FILM, --deck-film), every
+synth on its real sound, with a line under the screen saying what the keys do, in FM-Zero's own 5x7 letters.
+   make && python3 tools/film.py [out.mp4]          (ffmpeg and Pillow; build/sim's fm-zero)"""
 import os
 import re
 import shutil
@@ -15,7 +15,7 @@ from pathlib import Path
 from PIL import Image
 
 ZW = Path(__file__).resolve().parent.parent
-BIN = ZW / "build/sim/zerowave"
+BIN = ZW / "build/sim/fm-zero"
 W, H, FPS, FS = 1920, 1080, 30, 44100
 INK, PAPER, DIM, RULE = (14, 12, 11), (237, 228, 208), (112, 102, 90), (46, 41, 36)
 SX, SY, SCALE = (W - 320 * 4) // 2, 96, 4           # the screen, four times over
@@ -55,8 +55,8 @@ def card_accent(sid):
 def backdrop(accent, line, keys, label):
     """the frame around the screen: the perforation, the synth's colour, and the line saying what to press"""
     im = Image.new("RGB", (W, H), INK)
-    text(im, SX, 40, "ZEROWAVE", 4, PAPER)
-    text(im, SX + text_w("ZEROWAVE ", 4), 40, label, 4, accent)
+    text(im, SX, 40, "FM-Zero", 4, PAPER)
+    text(im, SX + text_w("FM-Zero ", 4), 40, label, 4, accent)
     for y in range(SY - 12, SY + 170 * SCALE + 12, 16):    # the stub's perforation, down both sides
         for x in (SX - 28, SX + 320 * SCALE + 20):
             im.paste(RULE, (x, y, x + 8, y + 8))
@@ -118,25 +118,30 @@ SHOTS = [
     ("nastro", "BACKSPACE", "RECORDS A LOOP OF TAPE",
      ["1500 tap BKSP"] + play("C E G c G E", 1700, 300) + ["3700 tap BKSP"] + play("- - - d - c", 4200, 300)),
 ]
-SHOT_MS = 7200
+LEAD_IN = 1500          # the synth's own opening plays this much longer before the first key (all times above move)
+TAIL = 2600             # and the last note rings this long before the scene ends
 DECK = [("< >", "THE DECK: PICK A SYNTH. ENTER PLAYS IT")]
+DEAL = 1000             # a card on the deck, shown this long
+FADE = 15               # frames of fade, in and out of every scene
 
 
 def run(args, **kw):
     subprocess.run(args, check=True, stdout=subprocess.DEVNULL, **kw)
 
 
-def segment(tmp, name, frames_dir, wav, bg, n_frames, out):
-    """the frames, four times over and pixel-sharp, on the backdrop; the sound cut to them"""
+def segment(tmp, name, frames_dir, wav, bg, n_frames, out, start=0.0, gain=1.0):
+    """the frames, four times over and pixel-sharp, on the backdrop; the sound cut to them (from start s in, at gain)"""
     bg.save(tmp / f"{name}_bg.png")
     audio = ["-f", "lavfi", "-t", f"{n_frames / FPS}", "-i", f"anullsrc=r={FS}:cl=stereo"] if not wav else \
-        ["-t", f"{n_frames / FPS}", "-i", str(wav)]
+        ["-ss", f"{start:.3f}", "-t", f"{n_frames / FPS}", "-i", str(wav)]
     run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(FPS), "-i", str(tmp / f"{name}_bg.png"),
          "-framerate", str(FPS), "-i", str(frames_dir / "f%05d.ppm"), *audio,
          "-filter_complex", f"[1:v]scale={320 * SCALE}:{170 * SCALE}:flags=neighbor[s];[0:v][s]overlay={SX}:{SY}:shortest=1,"
-                            f"fade=in:0:8,fade=out:{n_frames - 8}:8[v]",
-         "-map", "[v]", "-map", "2:a", "-frames:v", str(n_frames), "-c:v", "libx264", "-pix_fmt", "yuv420p",
-         "-crf", "20", "-preset", "slow", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "160k", "-ar", str(FS), str(out)])
+                            f"fade=in:0:{FADE},fade=out:{n_frames - FADE}:{FADE}[v];"
+                            f"[2:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample={FS},volume={gain},afade=in:st=0:d=0.2,"
+                            f"afade=out:st={n_frames / FPS - 1.2:.2f}:d=1.2[a]",
+         "-map", "[v]", "-map", "[a]", "-frames:v", str(n_frames), "-c:v", "libx264", "-pix_fmt", "yuv420p",
+         "-crf", "20", "-preset", "slow", "-c:a", "aac", "-b:a", "160k", "-ar", str(FS), str(out)])
 
 
 def title_frames(d, n, draw):
@@ -148,7 +153,7 @@ def title_frames(d, n, draw):
 
 
 def main():
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else ZW / "docs/media/zerowave.mp4"
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else ZW / "docs/media/fm-zero.mp4"
     tmp = Path(tempfile.mkdtemp(prefix="zwfilm"))
     # the synths that are out (instruments/), not those built from local/: a root of their own for the deck
     root = tmp / "root"
@@ -159,35 +164,40 @@ def main():
         for ext in ("card", "thumb"):
             shutil.copy(ZW / f"build/sim/cards/{d.name}.{ext}", root / "cards")
     shots = [s for s in SHOTS if (ZW / "instruments" / s[0]).is_dir()]
-    env = dict(os.environ, ZEROWAVE_ROOT=str(root))
+    env = dict(os.environ, FMZERO_ROOT=str(root))
     parts = []
 
     # the title: the program's own deck, as it opens
     def opening(im):
-        icon = Image.open(ZW / "assets/zerowave.png").convert("RGB").resize((100, 100), Image.Resampling.NEAREST)
+        icon = Image.open(ZW / "assets/fm-zero.png").convert("RGB").resize((100, 100), Image.Resampling.NEAREST)
         im.paste(icon, (20, 35))
-        text(im, 140, 50, "ZEROWAVE", 3, PAPER)
+        text(im, 140, 50, "FM-Zero", 3, PAPER)
         text(im, 140, 85, "FM-1 SYNTHS, NATIVE", 1, DIM)
         text(im, 140, 97, "ON THE CARDPUTERZERO", 1, DIM)
         text(im, 140, 115, f"{len(shots)} OF THEM", 1, (255, 90, 40))
-    title_frames(tmp / "t", 3 * FPS, opening)
-    segment(tmp, "title", tmp / "t", None, backdrop(PAPER, "AN M5STACK CARDPUTERZERO, A KEYBOARD AND A SPEAKER", "", ""),
-            3 * FPS, tmp / "p00.mp4")
+    # under the title and the deck, a groove, softer than the synths after it: COSMIQUE, a chord held over its beat
+    (tmp / "bed.script").write_text("100 down D\n120 down F\n140 down A\n300 tap SPACE\n30000 end\n")
+    run([str(BIN), "--render", "cosmique", str(tmp / "bed.script"), str(tmp / "bed.wav")],
+        env=dict(env, XDG_DATA_HOME=str(tmp / "beddata")))
+    title_frames(tmp / "t", 4 * FPS, opening)
+    segment(tmp, "title", tmp / "t", tmp / "bed.wav", backdrop(PAPER, "AN M5STACK CARDPUTERZERO, A KEYBOARD AND A SPEAKER",
+            "", ""), 4 * FPS, tmp / "p00.mp4", start=1.0, gain=0.35)
     parts.append(tmp / "p00.mp4")
 
     # the deck, flipped through, then a synth picked
     for i, (keys, line) in enumerate(DECK):
         script = tmp / f"deck{i}.script"
         if i == 0:
-            body = [f"{600 + j * 480} tap RIGHT" for j in range(len(shots) - 1)] + [f"{600 + len(shots) * 480} end"]
-            n = (600 + len(shots) * 480) * FPS // 1000
+            body = [f"{1400 + j * DEAL} tap RIGHT" for j in range(len(shots) - 1)] + [f"{1400 + len(shots) * DEAL} end"]
+            n = (1400 + len(shots) * DEAL) * FPS // 1000
         else:
             body = ["400 tap RIGHT", "2200 end"]
             n = 2200 * FPS // 1000
         script.write_text("\n".join(body) + "\n")
         (tmp / f"deck{i}").mkdir()
         run([str(BIN), "--deck-film", str(script), str(tmp / f"deck{i}")], env=env)
-        segment(tmp, f"deck{i}", tmp / f"deck{i}", None, backdrop(PAPER, line, keys, ""), n, tmp / f"p0{i + 1}.mp4")
+        segment(tmp, f"deck{i}", tmp / f"deck{i}", tmp / "bed.wav", backdrop(PAPER, line, keys, ""), n,
+                tmp / f"p0{i + 1}.mp4", start=5.0, gain=0.35)
         parts.append(tmp / f"p0{i + 1}.mp4")
 
     # every synth, played
@@ -195,26 +205,27 @@ def main():
         d = tmp / sid
         d.mkdir()
         script = tmp / f"{sid}.script"
-        body = sorted(body, key=lambda l: int(l.split()[0]))
-        script.write_text("\n".join(body + [f"{SHOT_MS} end"]) + "\n")
+        body = sorted((f"{int(l.split()[0]) + LEAD_IN} {l.split(None, 1)[1]}" for l in body),
+                      key=lambda l: int(l.split()[0]))
+        shot_ms = int(body[-1].split()[0]) + TAIL
+        script.write_text("\n".join(body + [f"{shot_ms} end"]) + "\n")
         title = re.search(r"^title = (.*)$", (ZW / f"cards/{sid}.card").read_text(), re.M).group(1)
         run([str(BIN), "--render", sid, str(script), str(tmp / f"{sid}.wav")],
-            env=dict(env, ZEROWAVE_FILM=str(d), XDG_DATA_HOME=str(tmp / "data")))
-        segment(tmp, sid, d, tmp / f"{sid}.wav", backdrop(card_accent(sid), line, keys, title), SHOT_MS * FPS // 1000,
+            env=dict(env, FMZERO_FILM=str(d), XDG_DATA_HOME=str(tmp / "data")))
+        segment(tmp, sid, d, tmp / f"{sid}.wav", backdrop(card_accent(sid), line, keys, title), shot_ms * FPS // 1000,
                 tmp / f"p{i + 10:02d}.mp4")
         parts.append(tmp / f"p{i + 10:02d}.mp4")
         print(sid)
 
     # the end: where to get it
     def closing(im):
-        text(im, 20, 30, "ZEROWAVE", 3, PAPER)
-        text(im, 20, 70, "GITHUB.COM/SANTEIN/ZEROWAVE", 1, (255, 90, 40))
-        text(im, 20, 92, "ONE LINE OVER SSH, ONE IN THE", 1, DIM)
-        text(im, 20, 104, "CARDPUTER'S TERMINAL, AND IT IS", 1, DIM)
-        text(im, 20, 116, "IN THE MENU", 1, DIM)
-    title_frames(tmp / "e", 4 * FPS, closing)
+        text(im, 20, 30, "FM-Zero", 3, PAPER)
+        text(im, 20, 70, "GITHUB.COM/SANTEIN/FM-ZERO", 1, (255, 90, 40))
+        text(im, 20, 92, "TWO LINES IN THE CARDPUTER'S", 1, DIM)
+        text(im, 20, 104, "CLI APP, AND IT IS IN THE MENU", 1, DIM)
+    title_frames(tmp / "e", 6 * FPS, closing)
     segment(tmp, "end", tmp / "e", None, backdrop(PAPER, "FREE, GPL-3.0. THE SYNTHS ARE FM1-DOCK MODULES", "", ""),
-            4 * FPS, tmp / "p99.mp4")
+            6 * FPS, tmp / "p99.mp4")
     parts.append(tmp / "p99.mp4")
 
     (tmp / "list.txt").write_text("".join(f"file '{p}'\n" for p in parts))

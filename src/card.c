@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* A synth's card (cards/<id>.card): what Zerowave shows of it that the module itself does not say. Lines of
+/* A synth's card (cards/<id>.card): what FM-Zero shows of it that the module itself does not say. Lines of
  * `key = value`, # comments:
  *   title, by, kind, blurb      the deck's words for it
  *   short = FARTER              the name the synth puts before its sounds' (FARTER FARTIE), and the stub's title

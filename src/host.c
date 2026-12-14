@@ -2,7 +2,7 @@
 /* What fm1-dock's firmware is to a module (firmware/src/dock.c's service table), on Linux and macOS: the module is a
  * shared object, its screen a 240 x 240 framebuffer here, its settings and banks files. The drawing is fm1-dock's
  * own (gfx.c: its canvas, its 16 px Terminus and the same doubled for 32 px), so a module looks as it does on an FM-1;
- * what Zerowave makes of that screen is shell.c's. */
+ * what FM-Zero makes of that screen is shell.c's. */
 #include <dlfcn.h>
 #include <errno.h>
 #include <pthread.h>
@@ -304,25 +304,25 @@ int host_open(const char *path, const char *name)
     void *so = dlopen(path, RTLD_NOW | RTLD_LOCAL);
     const char *base = getenv("XDG_DATA_HOME"), *home = getenv("HOME");
     if (!so) {
-        fprintf(stderr, "zerowave: %s\n", dlerror());
+        fprintf(stderr, "fm-zero: %s\n", dlerror());
         return -1;
     }
     mod = (const hb_module_t *)dlsym(so, "hb_module");
     if (!mod || mod->abi != HB_ABI) {
-        fprintf(stderr, "zerowave: %s: not an fm1-dock module (abi %u)\n", path, mod ? mod->abi : 0u);
+        fprintf(stderr, "fm-zero: %s: not an fm1-dock module (abi %u)\n", path, mod ? mod->abi : 0u);
         return -1;
     }
     snprintf(mod_name, sizeof mod_name, "%s", name);
     if (base && *base)
-        snprintf(data_dir, sizeof data_dir, "%s/zerowave/%s", base, name);
+        snprintf(data_dir, sizeof data_dir, "%s/fm-zero/%s", base, name);
     else
-        snprintf(data_dir, sizeof data_dir, "%s/.local/share/zerowave/%s", home ? home : ".", name);
+        snprintf(data_dir, sizeof data_dir, "%s/.local/share/fm-zero/%s", home ? home : ".", name);
     mkdirs(data_dir);
     rng_s ^= clock_ms();
     memset(hb_fb, 0, sizeof hb_fb);
     t0 = now_ms();
     if (mod->init(&host)) {
-        fprintf(stderr, "zerowave: %s did not start\n", name);
+        fprintf(stderr, "fm-zero: %s did not start\n", name);
         return -1;
     }
     return 0;

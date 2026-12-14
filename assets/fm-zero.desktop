@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=FM-Zero
+Comment=FM-1 synths, in your pocket
+Exec=/usr/share/APPLaunch/bin/fm-zero
+Icon=share/images/fm-zero_100.png
+Terminal=false
+Type=Application

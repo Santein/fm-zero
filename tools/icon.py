@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Zerowave's launcher icon (assets/zerowave.png, 100 x 100): a card, its stub torn along a perforation, and a wave
+"""FM-Zero's launcher icon (assets/fm-zero.png, 100 x 100): a card, its stub torn along a perforation, and a wave
 punched across it, hole by hole, as the shell punches the notes held.
-   tools/icon.py assets/zerowave.png            the launcher's, 100 px
+   tools/icon.py assets/fm-zero.png            the launcher's, 100 px
    tools/icon.py docs/media/icon.png 512        the README's"""
 import math
 import sys

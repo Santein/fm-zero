@@ -39,7 +39,7 @@ if _LOCAL.exists():
 
 
 def ascii_only(s):
-    """Zerowave's font is ASCII: PAZZIA's accent goes, the letter stays"""
+    """FM-Zero's font is ASCII: PAZZIA's accent goes, the letter stays"""
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
 
 

@@ -1,7 +1,0 @@
-[Desktop Entry]
-Name=Zerowave
-Comment=FM-1 synths, in your pocket
-Exec=/usr/share/APPLaunch/bin/zerowave
-Icon=share/images/zerowave_100.png
-Terminal=false
-Type=Application

@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* Zerowave: fm1-dock's synths as native programs for the M5Stack CardputerZero.
+/* FM-Zero: fm1-dock's synths as native programs for the M5Stack CardputerZero.
  *
  * A synth is an fm1-dock module (hb_module.h) built as a shared object. host.c is what fm1-dock's firmware is to it:
  * the service table (hb_host_t), a 240 x 240 screen it draws on, its settings and banks, the time. shell.c is
- * Zerowave's own face around it, on the CardputerZero's 320 x 170: the synth's screen, what the keys do now, the notes
+ * FM-Zero's own face around it, on the CardputerZero's 320 x 170: the synth's screen, what the keys do now, the notes
  * held. A platform (plat_sdl.c on a computer, plat_cp0.c on the device) gives the screen, the keys and the sound. */
 #ifndef ZW_H_INCLUDED
 #define ZW_H_INCLUDED
@@ -29,7 +29,7 @@ void host_lock(void);                           /* around every call into the mo
 void host_unlock(void);
 void host_draw(int full);
 uint32_t host_flags(void);
-void host_set_volume(int q12);                  /* Zerowave's own volume, Q12 (4096 = as the module plays) */
+void host_set_volume(int q12);                  /* FM-Zero's own volume, Q12 (4096 = as the module plays) */
 int  host_volume(void);
 
 /* ---- platform */
@@ -56,7 +56,7 @@ int  plat_poll(int *key, int *down);            /* one key event; 0: none waitin
 uint32_t plat_ms(void);
 void plat_exec(const char *self, const char *arg);   /* replace this process: the library, or a synth */
 
-/* ---- shell.c: Zerowave's face */
+/* ---- shell.c: FM-Zero's face */
 typedef struct card card_t;
 void shell_open(const card_t *c);
 void shell_key(int key, int down);              /* returns through shell_wants_library() */
@@ -70,7 +70,7 @@ void library_key(int key, int down);
 void library_paint(uint16_t *fb, uint32_t ms);
 const char *library_chosen(void);               /* the synth picked, once ENTER is pressed */
 
-/* ---- card.c: what Zerowave knows of a synth that the module does not say (cards/<name>.card) */
+/* ---- card.c: what FM-Zero knows of a synth that the module does not say (cards/<name>.card) */
 #define CARD_PAGES 7
 struct card {
     char id[32], title[40], short_name[24], by[40], kind[24], blurb[200];
@@ -87,7 +87,7 @@ struct card {
 int card_load(const char *root, const char *id, card_t *c);
 int card_list(const char *root, char ids[][32], int max);
 
-/* ---- draw.c: Zerowave's own drawing on the 320 x 170 */
+/* ---- draw.c: FM-Zero's own drawing on the 320 x 170 */
 #define RGB565(r, g, b) ((uint16_t)((((r) & 0xF8u) << 8) | (((g) & 0xFCu) << 3) | ((b) >> 3)))
 void zd_fill(uint16_t *fb, int x, int y, int w, int h, uint16_t c);
 int  zd_text(uint16_t *fb, int x, int y, int scale, const char *s, uint16_t c);   /* 5 x 7 glyphs; returns end x */

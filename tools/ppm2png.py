@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""The card's screens from `zerowave --render` (PPM) as PNGs beside them, three times the size, pixels kept square.
+"""The card's screens from `fm-zero --render` (PPM) as PNGs beside them, three times the size, pixels kept square.
    tools/ppm2png.py build/check/effin/*.ppm"""
 import os
 import sys

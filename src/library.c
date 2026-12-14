@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* The deck: Zerowave's synths one card at a time, the synth's screen on the left of each, its name and its words on
+/* The deck: FM-Zero's synths one card at a time, the synth's screen on the left of each, its name and its words on
  * the right, a row of holes at the bottom for the cards in the deck. Left / right (or Z C, A D, 9 0) deal the next
- * card, sliding; ENTER or SPACE plays it; ESC leaves Zerowave. */
+ * card, sliding; ENTER or SPACE plays it; ESC leaves FM-Zero. */
 #include <stdio.h>
 #include <string.h>
 #include "zw.h"
@@ -107,11 +107,11 @@ void library_paint(uint16_t *fb, uint32_t ms)
         shown = target;
 
     zd_fill(fb, 0, 0, ZW_W, ZW_H, INK);
-    zd_text(fb, 12, 6, 1, "ZEROWAVE", PAPER);
+    zd_text(fb, 12, 6, 1, "FM-ZERO", PAPER);
     zd_text(fb, 66, 6, 1, "FM-1 SYNTHS, IN YOUR POCKET", DIM);
     if (!n) {
         zd_text(fb, 12, 60, 1, "NO SYNTHS BUILT YET:", PAPER);
-        zd_text(fb, 12, 72, 1, "MAKE, THEN RUN ZEROWAVE AGAIN", DIM);
+        zd_text(fb, 12, 72, 1, "MAKE, THEN RUN FM-ZERO AGAIN", DIM);
         return;
     }
     base = (int)(shown < 0 ? shown - 1 : shown);

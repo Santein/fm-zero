@@ -1,14 +1,14 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* Zerowave on the CardputerZero (Linux on its Raspberry Pi CM0): the screen through fbdev (/dev/fb0, the ST7789's
+/* FM-Zero on the CardputerZero (Linux on its Raspberry Pi CM0): the screen through fbdev (/dev/fb0, the ST7789's
  * 320 x 170; 16 or 32 bits a pixel, either way round), the keyboard through evdev (every input device with letter
  * keys), the sound through ALSA from a thread of its own, 256 frames a period as the FM-1 renders them.
  *
- * Zerowave is meant to be started by the launcher (APPLaunch), which shares the keyboard with the program it starts
+ * FM-Zero is meant to be started by the launcher (APPLaunch), which shares the keyboard with the program it starts
  * and pauses itself meanwhile: then the keyboard is not grabbed. Started any other way (over ssh), the launcher would
- * go on behind it, taking the keys too and, seeing none, turning the screen off: ZEROWAVE_GRAB=1 grabs the keyboard,
- * and either way the backlight is kept on while Zerowave runs and put back as it was when it ends.
- *   ZEROWAVE_FB=/dev/fbN       another framebuffer        ZEROWAVE_PCM=hw:0,0   another ALSA device
- *   ZEROWAVE_KEYS=1            print every key code read (to learn a keyboard)    ZEROWAVE_GRAB=1   grab it */
+ * go on behind it, taking the keys too and, seeing none, turning the screen off: FMZERO_GRAB=1 grabs the keyboard,
+ * and either way the backlight is kept on while FM-Zero runs and put back as it was when it ends.
+ *   FMZERO_FB=/dev/fbN       another framebuffer        FMZERO_PCM=hw:0,0   another ALSA device
+ *   FMZERO_KEYS=1            print every key code read (to learn a keyboard)    FMZERO_GRAB=1   grab it */
 #include <alsa/asoundlib.h>
 #include <dirent.h>
 #include <errno.h>
@@ -34,7 +34,7 @@ static struct fb_fix_screeninfo fi;
 static int kbd[8], n_kbd;
 static int show_keys, grab;
 #define BACKLIGHT "/sys/class/backlight/backlight/brightness"
-static int light_was = -1;                      /* the backlight as Zerowave found it */
+static int light_was = -1;                      /* the backlight as FM-Zero found it */
 static uint32_t light_checked;
 
 static int light_read(void)
@@ -56,7 +56,7 @@ static void light_write(int v)
         fclose(f);
     }
 }
-/* the screen stays lit while Zerowave runs: whatever turns it off (an idle timer) is undone within a second */
+/* the screen stays lit while FM-Zero runs: whatever turns it off (an idle timer) is undone within a second */
 static void light_keep(void)
 {
     uint32_t now = plat_ms();
@@ -69,20 +69,20 @@ static void light_keep(void)
 
 static int open_fb(void)
 {
-    const char *path = getenv("ZEROWAVE_FB") ? getenv("ZEROWAVE_FB") : "/dev/fb0";
+    const char *path = getenv("FMZERO_FB") ? getenv("FMZERO_FB") : "/dev/fb0";
     if ((fb_fd = open(path, O_RDWR)) < 0 || ioctl(fb_fd, FBIOGET_VSCREENINFO, &vi) ||
         ioctl(fb_fd, FBIOGET_FSCREENINFO, &fi)) {
-        fprintf(stderr, "zerowave: %s: %s\n", path, strerror(errno));
+        fprintf(stderr, "fm-zero: %s: %s\n", path, strerror(errno));
         return -1;
     }
     fb_rot = vi.xres < vi.yres;                 /* a panel set up portrait: we turn the card */
     fb_size = (size_t)fi.line_length * vi.yres_virtual;
     fb_mem = mmap(0, fb_size, PROT_READ | PROT_WRITE, MAP_SHARED, fb_fd, 0);
     if (fb_mem == MAP_FAILED) {
-        fprintf(stderr, "zerowave: mmap %s: %s\n", path, strerror(errno));
+        fprintf(stderr, "fm-zero: mmap %s: %s\n", path, strerror(errno));
         return -1;
     }
-    fprintf(stderr, "zerowave: %s %ux%u, %u bits%s\n", path, vi.xres, vi.yres, vi.bits_per_pixel,
+    fprintf(stderr, "fm-zero: %s %ux%u, %u bits%s\n", path, vi.xres, vi.yres, vi.bits_per_pixel,
             fb_rot ? ", turned" : "");
     return 0;
 }
@@ -114,8 +114,8 @@ static void open_keys(void)
             char name[128] = "";
             ioctl(fd, EVIOCGNAME(sizeof name), name);
             if (grab && ioctl(fd, EVIOCGRAB, 1))
-                fprintf(stderr, "zerowave: %s is grabbed by another program\n", path);
-            fprintf(stderr, "zerowave: keys from %s (%s)%s\n", path, name, grab ? ", grabbed" : "");
+                fprintf(stderr, "fm-zero: %s is grabbed by another program\n", path);
+            fprintf(stderr, "fm-zero: keys from %s (%s)%s\n", path, name, grab ? ", grabbed" : "");
             kbd[n_kbd++] = fd;
         } else
             close(fd);
@@ -126,14 +126,14 @@ static void open_keys(void)
 int plat_init(const char *title)
 {
     (void)title;
-    show_keys = getenv("ZEROWAVE_KEYS") != 0;
-    grab = getenv("ZEROWAVE_GRAB") != 0;
+    show_keys = getenv("FMZERO_KEYS") != 0;
+    grab = getenv("FMZERO_GRAB") != 0;
     light_was = light_read();
     if (light_was == 0)
         light_write(100);
     open_keys();
     if (!n_kbd)
-        fprintf(stderr, "zerowave: no keyboard found in /dev/input (is this user in the input group?)\n");
+        fprintf(stderr, "fm-zero: no keyboard found in /dev/input (is this user in the input group?)\n");
     return open_fb();
 }
 
@@ -220,7 +220,7 @@ int plat_poll(int *key, int *down)
                 continue;
             k = key_of(ev.code);
             if (show_keys)
-                fprintf(stderr, "zerowave: key code %d %s -> %d\n", ev.code, ev.value ? "down" : "up", k);
+                fprintf(stderr, "fm-zero: key code %d %s -> %d\n", ev.code, ev.value ? "down" : "up", k);
             if (k == K_NONE)
                 continue;
             *key = k;
@@ -253,7 +253,7 @@ static void *audio_thread(void *arg)
 
 int plat_audio(plat_audio_fn fn)
 {
-    const char *dev = getenv("ZEROWAVE_PCM") ? getenv("ZEROWAVE_PCM") : "default";
+    const char *dev = getenv("FMZERO_PCM") ? getenv("FMZERO_PCM") : "default";
     snd_pcm_hw_params_t *hw;
     snd_pcm_uframes_t period = ZW_BLOCK, buffer = ZW_BLOCK * 4;
     unsigned rate = ZW_FS;
@@ -261,7 +261,7 @@ int plat_audio(plat_audio_fn fn)
     int err;
     pull = fn;
     if ((err = snd_pcm_open(&pcm, dev, SND_PCM_STREAM_PLAYBACK, 0)) < 0) {
-        fprintf(stderr, "zerowave: ALSA %s: %s\n", dev, snd_strerror(err));
+        fprintf(stderr, "fm-zero: ALSA %s: %s\n", dev, snd_strerror(err));
         return -1;
     }
     snd_pcm_hw_params_alloca(&hw);
@@ -273,10 +273,10 @@ int plat_audio(plat_audio_fn fn)
     snd_pcm_hw_params_set_period_size_near(pcm, hw, &period, 0);
     snd_pcm_hw_params_set_buffer_size_near(pcm, hw, &buffer);
     if ((err = snd_pcm_hw_params(pcm, hw)) < 0) {
-        fprintf(stderr, "zerowave: ALSA %s: %s\n", dev, snd_strerror(err));
+        fprintf(stderr, "fm-zero: ALSA %s: %s\n", dev, snd_strerror(err));
         return -1;
     }
-    fprintf(stderr, "zerowave: sound on %s, %u Hz, %lu frames a period, %lu buffered\n", dev, rate,
+    fprintf(stderr, "fm-zero: sound on %s, %u Hz, %lu frames a period, %lu buffered\n", dev, rate,
             (unsigned long)period, (unsigned long)buffer);
     return pthread_create(&t, 0, audio_thread, 0);
 }
@@ -292,5 +292,5 @@ void plat_exec(const char *self, const char *arg)
 {
     char *argv[3] = {(char *)self, (char *)arg, 0};
     execv(self, argv);
-    perror("zerowave");
+    perror("fm-zero");
 }
