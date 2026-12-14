@@ -329,6 +329,7 @@ int host_open(const char *path, const char *name)
 }
 
 const hb_module_t *host_mod(void) { return mod; }
+const char *host_data_dir(void) { return data_dir; }
 uint32_t host_flags(void) { return mod ? mod->flags : 0; }
 void host_lock(void) { pthread_mutex_lock(&mod_mx); }
 void host_unlock(void) { pthread_mutex_unlock(&mod_mx); }

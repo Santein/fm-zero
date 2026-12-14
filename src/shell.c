@@ -87,10 +87,36 @@ static void play(int semi, int down)
     host_unlock();
 }
 
+/* the page last opened, kept beside the module's own settings: a synth that keeps its page (EFFIN does) opens on it
+ * again, and the stub has to say the same */
+static void page_keep(void)
+{
+    char path[600];
+    FILE *f;
+    snprintf(path, sizeof path, "%s/zerowave-page", host_data_dir());
+    if ((f = fopen(path, "w"))) {
+        fprintf(f, "%d\n", page);
+        fclose(f);
+    }
+}
+static int page_kept(void)
+{
+    char path[600];
+    FILE *f;
+    int p = -1;
+    snprintf(path, sizeof path, "%s/zerowave-page", host_data_dir());
+    if ((f = fopen(path, "r"))) {
+        if (fscanf(f, "%d", &p) != 1)
+            p = -1;
+        fclose(f);
+    }
+    return p >= 0 && p < CARD_PAGES ? p : -1;
+}
+
 void shell_open(const card_t *c)
 {
     card = c;
-    page = -1;
+    page = page_kept();
     want_library = 0;
     memset(held, 0, sizeof held);
     memset(spins, 0, sizeof spins);
@@ -146,8 +172,10 @@ void shell_key(int key, int down)
             int n = card && card->n_pages ? card->n_pages : CARD_PAGES;
             if (i < n) {
                 button(card && card->n_pages ? card->page_btn[i] : DEFAULT_PAGES[i], down);
-                if (down)
+                if (down && page != i) {
                     page = i;
+                    page_keep();
+                }
             }
             return;
         }

@@ -22,6 +22,7 @@ extern uint8_t hb_leds[48];                     /* what the module lit: 0 off, 1
 extern char hb_sound[64];                       /* the sound playing, as the module names it */
 int  host_open(const char *path, const char *name);   /* dlopen the module; 0: ready */
 const hb_module_t *host_mod(void);
+const char *host_data_dir(void);                /* where the module's settings and banks are kept */
 void host_set_clock(uint32_t (*ms)(void));      /* headless runs give their own time */
 void host_render(int16_t *out, uint32_t n);     /* n stereo frames, mixed and clipped; any n (blocks of 256 inside) */
 void host_lock(void);                           /* around every call into the module but render and draw */
