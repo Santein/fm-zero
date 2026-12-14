@@ -1,0 +1,15 @@
+# KILT (instruments/kilt): made by tools/card.py from its instrument.json and README
+title = KILT
+by = Emuwave
+kind = HIGHLAND BAGPIPES
+accent = #d0182c
+blurb = The Highland bagpipes: a bright, nasal chanter (or up to four pipers) over two tenor drones and a bass drone, on the pipe scale.
+page = HOME PIPES | WIND | REED | GRACE | SPEED
+page = EDIT BAND | PIPERS | DETUNE | SCALE | TUNE
+page = LFO DRONES | DRONES | BASS | KEY | GROAN
+page = ENV ENVELOPE | ATTACK | RELEASE | GLIDE | BAG
+page = FX GLEN | GLEN | SIZE | ECHO | TONE
+page = SEQ DRUMS | DRUMS | TEMPO | SNARE | BASS
+page = GLO TOUCH | PRESS | VELO | GUSTS | LEVEL
+spin = GUST | WIND | TARTAN
+play = DRUMS

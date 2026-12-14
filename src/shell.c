@@ -117,6 +117,8 @@ void shell_open(const card_t *c)
 {
     card = c;
     page = page_kept();
+    if (page < 0 && c && c->n_pages)            /* never opened here: the page the synth itself opens on */
+        page = c->opens >= 0 && c->opens < c->n_pages ? c->opens : 0;
     want_library = 0;
     memset(held, 0, sizeof held);
     memset(spins, 0, sizeof spins);
@@ -285,12 +287,21 @@ void shell_paint(uint16_t *fb, uint32_t ms)
         zd_fill(fb, 174, y, 2, 2, RULE);
 
     /* the name, and the sound playing */
-    clipped(fb, x0, 5, 1, card ? card->title : "", w, accent);
+    {
+        const char *t = card ? card->title : "";
+        if (card && card->short_name[0] && zd_text_w(1, t) > w)
+            t = card->short_name;
+        clipped(fb, x0, 5, 1, t, w, accent);
+    }
     {                                           /* the sound, without the synth's name before it */
-        const char *snd = hb_sound;
-        size_t tl = card ? strlen(card->title) : 0;
-        if (tl && !strncasecmp(snd, card->title, tl) && snd[tl] == ' ')
-            snd += tl + 1;
+        const char *snd = hb_sound, *pre[2] = {card ? card->short_name : "", card ? card->title : ""};
+        for (i = 0; i < 2; i++) {
+            size_t tl = strlen(pre[i]);
+            if (tl && !strncasecmp(snd, pre[i], tl) && snd[tl] == ' ') {
+                snd += tl + 1;
+                break;
+            }
+        }
         clipped(fb, x0, 16, 1, *snd ? snd : card ? card->kind : "", w, PAPER);
     }
     zd_dots(fb, x0, 28, w, DIM);

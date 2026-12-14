@@ -73,9 +73,9 @@ const char *library_chosen(void);               /* the synth picked, once ENTER 
 /* ---- card.c: what Zerowave knows of a synth that the module does not say (cards/<name>.card) */
 #define CARD_PAGES 7
 struct card {
-    char id[32], title[40], by[40], kind[24], blurb[200];
+    char id[32], title[40], short_name[24], by[40], kind[24], blurb[200];
     uint16_t accent;
-    int n_pages;
+    int n_pages, opens;
     uint8_t page_btn[CARD_PAGES];               /* Z X C V B N M: the module's page buttons (HB_BTN_*) */
     char page[CARD_PAGES][16];                  /* and what it calls those pages */
     char knob[CARD_PAGES][4][16];               /* each page's KNOB1..4 */

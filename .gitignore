@@ -3,3 +3,5 @@ build/
 dist/
 *.dSYM/
 __pycache__/
+local/
+docs/media/*.mp4

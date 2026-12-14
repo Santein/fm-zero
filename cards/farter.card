@@ -1,0 +1,16 @@
+# HARDER BETTER FARTER STRONGER (instruments/farter): made by tools/card.py from its instrument.json and README
+title = HARDER BETTER FARTER STRONGER
+short = FARTER
+by = Emuwave
+kind = FART SYNTHESIZER
+accent = #f88cb6
+blurb = A fart synthesizer: every fart played, none sampled. Cheeks, pressure, juice and a room, and a beat to fart along to.
+page = EDIT CHEEKS | TIGHT | TONE | CHEEKS | RATTLE
+page = GLO PRESSURE | PUSH | LUNGS | TAIL | SPUTTER
+page = ENV SHAPE | SHAPE | BEND | SPEED | ROUGH
+page = LFO JUICE | FLUTTER | AIR | WET | BRAAP
+page = FX ROOM | ROOM | MIX | SIZE | GLIDE
+page = SEQ BEAT | BEAT | TEMPO | LEVEL | STUTTER
+spin = SPEED | TONE | FART
+play = BEAT
+sel = LET RIP

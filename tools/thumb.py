@@ -10,5 +10,5 @@ from PIL import Image
 src, dst = sys.argv[1], sys.argv[2]
 im = Image.open(src).convert("RGB").resize((120, 120), Image.Resampling.BOX)
 with open(dst, "wb") as f:
-    for r, g, b in im.getdata():
+    for r, g, b in (im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata()):
         f.write(struct.pack("<H", (r >> 3) << 11 | (g >> 2) << 5 | b >> 3))

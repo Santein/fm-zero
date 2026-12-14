@@ -2,10 +2,13 @@
 /* A synth's card (cards/<id>.card): what Zerowave shows of it that the module itself does not say. Lines of
  * `key = value`, # comments:
  *   title, by, kind, blurb      the deck's words for it
+ *   short = FARTER              the name the synth puts before its sounds' (FARTER FARTIE), and the stub's title
+ *                               when the whole one does not fit
  *   accent = #rrggbb            its colour
  *   page = EDIT GUITAR | PICKUP | PICK | SUSTAIN | MUTE
  *                               one of the module's page buttons (the FM-1's name for it), what the module calls the
  *                               page, and its KNOB1..4; up to seven, on Z X C V B N M in the order given
+ *   opens = 3                   the page the synth opens on, counted from 1 (the first, if not said)
  *   spin = WAH | BEND | STYLE   SELECT, ALGORITHM and PRESETS, named
  *   play, rec, save, sel        what PLAY (SPACE), REC (BKSP), SAVE (ENTER) and SEL (TAB) do in it
  * and its screen at half size beside it, <id>.thumb: 120 x 120 RGB565, little-endian (tools/thumb.py). */
@@ -64,6 +67,8 @@ int card_load(const char *root, const char *id, card_t *c)
         k = trim(k);
         v = trim(v);
         if (!strcmp(k, "title")) copy(c->title, sizeof c->title, v);
+        else if (!strcmp(k, "opens")) c->opens = atoi(v) - 1;
+        else if (!strcmp(k, "short")) copy(c->short_name, sizeof c->short_name, v);
         else if (!strcmp(k, "by")) copy(c->by, sizeof c->by, v);
         else if (!strcmp(k, "kind")) copy(c->kind, sizeof c->kind, v);
         else if (!strcmp(k, "blurb")) copy(c->blurb, sizeof c->blurb, v);

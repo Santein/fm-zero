@@ -4,3 +4,30 @@
 [submodule "instruments/effin"]
 	path = instruments/effin
 	url = https://github.com/Santein/fm1-effin
+[submodule "instruments/robotique"]
+	path = instruments/robotique
+	url = https://github.com/Santein/fm1-robotique
+[submodule "instruments/gigique"]
+	path = instruments/gigique
+	url = https://github.com/Santein/fm1-gigique
+[submodule "instruments/citypop"]
+	path = instruments/citypop
+	url = https://github.com/Santein/fm1-citypop
+[submodule "instruments/carpenterian"]
+	path = instruments/carpenterian
+	url = https://github.com/Santein/fm1-carpenterian
+[submodule "instruments/cosmique"]
+	path = instruments/cosmique
+	url = https://github.com/Santein/fm1-cosmique
+[submodule "instruments/hollyjolly"]
+	path = instruments/hollyjolly
+	url = https://github.com/Santein/fm1-hollyjolly
+[submodule "instruments/farter"]
+	path = instruments/farter
+	url = https://github.com/Santein/fm1-farter
+[submodule "instruments/kilt"]
+	path = instruments/kilt
+	url = https://github.com/Santein/fm1-kilt
+[submodule "instruments/nastro"]
+	path = instruments/nastro
+	url = https://github.com/Santein/fm1-nastro

@@ -1,9 +1,9 @@
-# EFFIN GUITARS (instruments/effin, Santein/fm1-effin): its pages as its README's table has them
+# EFFIN GUITARS (instruments/effin): made by tools/card.py from its instrument.json and README
 title = EFFIN GUITARS
 by = Emuwave
 kind = ELECTRIC GUITAR
 accent = #ff5a28
-blurb = Six plucked strings, real pickups, a pedalboard, a two-stage amp and a cab. Twelve styles from clean to heavy metal.
+blurb = An electric guitar: six plucked strings, real pickups, a pedalboard, a two-stage amp and a cab. Twelve styles, clean to heavy metal.
 page = EDIT GUITAR | PICKUP | PICK | SUSTAIN | MUTE
 page = SEQ PLAY | MODE | STRUM | RING | VIBRATO
 page = GLO AMP | GAIN | BASS | MID | TREBLE
@@ -11,8 +11,8 @@ page = ENV CAB | CAB | PRESENCE | GATE | LEVEL
 page = FX STOMP | COMP | DRIVE | WAH | TOUCH
 page = LFO MOD | CHORUS | FLANGER | PHASER | TREMOLO
 page = ARP SPACE | DELAY | TIME | FEEDBACK | REVERB
+opens = 3
 spin = WAH | BEND | STYLE
 play = BOOST
 rec = MUTE
-save = SAVE
 sel = TAP

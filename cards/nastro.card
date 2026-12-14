@@ -1,0 +1,18 @@
+# NASTRO (instruments/nastro): made by tools/card.py from its instrument.json and README
+title = NASTRO
+by = Emuwave
+kind = TAPE-LOOP INSTRUMENT
+accent = #e27a3a
+blurb = A tape-loop instrument: a 1970s reel-to-reel deck that records what you play into a loop of tape, and lets it wear.
+page = EDIT SOURCE | SOURCE | TONE | ATTACK | RELEASE
+page = GLO TAPE | WEAR | WOW | FLUTTER | HISS
+page = ENV DECK | SPEED | REC LVL | MIX | SATUR
+page = FX SPACE | ECHO | TIME | FEEDBK | AGE
+page = SEQ BACKWARDS
+page = ARP FREEZE
+page = LFO ERASE (TWICE)
+opens = 2
+spin = SPEED | WEAR | PRESET
+play = MOTOR
+rec = REC / DUB
+sel = HALF SPEED

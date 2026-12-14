@@ -1,135 +1,240 @@
+<p align="center">
+  <img src="docs/media/icon.png" width="128" alt="Zerowave's icon: a dark card with a wave punched across it, hole by hole, and an orange stub">
+</p>
+
 <h1 align="center">ZEROWAVE</h1>
 
-<p align="center"><b>The M-VAVE FM-1's synths as native programs for the M5Stack CardputerZero, played from its own keyboard.</b></p>
+<p align="center"><b>Ten synthesizers in your pocket: the M-VAVE FM-1's synths, running natively on the M5Stack CardputerZero and played from its own keyboard.</b></p>
+
+<p align="center">
+  <a href="https://github.com/Santein/zerowave/releases/latest"><b>⬇ Download for the CardputerZero</b></a> ·
+  <a href="#install-it-on-the-cardputerzero"><b>Install it in two lines</b></a> ·
+  <a href="#the-synths"><b>The synths</b></a> ·
+  <a href="#playing-it"><b>The keys</b></a>
+</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0--only-blue" alt="Licence: GPL-3.0-only"></a>
-  <img src="https://img.shields.io/badge/runs%20on-CardputerZero%20(Linux%2C%20arm64)-ff5a28" alt="Runs on the CardputerZero">
+  <img src="https://img.shields.io/badge/runs%20on-CardputerZero%20(Debian%2C%20arm64)-ff5a28" alt="Runs on the CardputerZero">
+  <img src="https://img.shields.io/badge/synths-10-e8333a" alt="Ten synths">
   <img src="https://img.shields.io/badge/simulator-macOS%20%C2%B7%20Linux%20(SDL3)-black" alt="Simulator on macOS and Linux">
 </p>
 
+VIDEO_LINK
+
+*Zerowave filmed itself for the video above (`tools/film.py`): every frame is what the CardputerZero's screen shows,
+every sound what its speaker plays. Nothing was filmed off a device and nothing was touched up.*
+
+## What it is
+
+The M-VAVE FM-1 is a little synthesizer whose firmware can be extended with
+[fm1-dock](https://github.com/joakimeriksson/fm1-dock): small modules in C, each a whole instrument with its own
+screen. [Emuwave](https://github.com/Santein/emuwave) plays those modules by emulating the FM-1's chip, and its own
+instruments are among them.
+
+The M5Stack CardputerZero is a pocket computer: a 320 x 170 screen, a 46-key keyboard, a speaker, and Linux on a
+quad-core arm64. Emulating the FM-1 on it would be too slow. So Zerowave takes each synth's own C source and builds
+it for the CardputerZero, then runs it on a small host that gives it everything the FM-1's firmware would: a screen,
+the time, its saved settings, a sound thread. The synth's code is not changed: what it plays here is what it plays
+on an FM-1 (checked against the emulator: the same partials, the same spectrum), and it costs 6 to 16% of one of the
+four cores.
+
+What is new is the face around it. The FM-1 has a square screen, a panel of knobs and 27 keys; the CardputerZero has
+a long strip of a screen and a typewriter keyboard. So in Zerowave every synth is a **card**:
+
 <p align="center">
-  <img src="docs/media/effin.png" alt="EFFIN GUITARS on Zerowave: the synth's own screen on the left, Zerowave's stub on the right with the AMP page open">
+  <img src="docs/media/effin.png" width="720" alt="EFFIN GUITARS on Zerowave: the synth's own screen on the left, Zerowave's stub on the right with the AMP page open and its four knobs named">
 </p>
 
-Zerowave is [Emuwave](https://github.com/Santein/emuwave)'s pocket sibling. Emuwave boots the FM-1's real firmware in
-an emulator; the CardputerZero's quad Cortex-A53 at 1 GHz could not keep that up, so Zerowave does it the other way
-round: each synth's own C source, an [fm1-dock](https://github.com/joakimeriksson/fm1-dock) module, is built for the
-CardputerZero's Linux and run on a small host that gives it what fm1-dock's firmware does. The synth's code and its
-screen are untouched: what it renders is what it renders on an FM-1 (checked against the emulator: same partials,
-same spectrum), at a few percent of one of the four cores.
+- on the left, **the synth's own screen**, exactly as it draws it, brought down to 170 x 170;
+- a **perforation**, where the stub would tear off;
+- on the right, **the stub**: the synth's name and the sound playing; its pages on the keys `Z` to `M`, the open
+  one lit; its four knobs on the number keys, with a light that follows each turn; and at the bottom the keyboard
+  as a strip of holes, punched for every note you hold.
 
-What is Zerowave's own is the face around it. The FM-1 has a square screen, a panel of knobs and 27 keys; the
-CardputerZero has a 320 x 170 strip and a 46-key keyboard. So every synth is a **card**: its own screen on the left,
-brought to 170 x 170, a perforation, then the **stub**: the synth's name and sound, its pages on Z to M with the one
-open lit, its four knobs on the number keys with a light that follows each turn, and the keyboard as a strip of
-punched holes, one punched for every note held. Press **FN + H** and the whole keyboard is drawn, with what every key
-does in that synth.
+Press **`FN` + `H`** at any time and the whole keyboard is drawn, with what every key does in that synth:
 
 <p align="center">
-  <img src="docs/media/keys.png" alt="FN + H: the CardputerZero's keyboard drawn with what each key does in EFFIN GUITARS">
+  <img src="docs/media/keys.png" width="720" alt="FN + H: the CardputerZero's keyboard drawn on screen, with what each key does in EFFIN GUITARS">
 </p>
 
-## The synths
+## Install it on the CardputerZero
 
-| Synth | By | What |
-| --- | --- | --- |
-| **[EFFIN GUITARS](https://github.com/Santein/fm1-effin)** | Emuwave | An electric guitar: six plucked strings, real pickups, a pedalboard, a two-stage amp and a cab |
-
-More to come: every [Emuwave instrument](https://github.com/Santein/emuwave#emuwaves-own-instruments) and the
-synths of fm1-dock's catalog.
-
-## Playing it
-
-| Keys | |
-| --- | --- |
-| `A W S E D F T G Y H U J K O L P` | the notes, C to D# above the next C: the white keys on the A row, the black ones above them |
-| `1 2` `3 4` `5 6` `7 8` | KNOB1 to KNOB4, down and up. Held, they keep turning, faster after a second; with `SHIFT`, five clicks a step |
-| `9 0` | PRESETS, down and up |
-| `FN` + `1 2` / `3 4` | SELECT / ALGORITHM, down and up |
-| `Z X C V B N M` | the synth's pages (its EDIT, SEQ, GLO ... buttons, named on its card) |
-| `CTRL` `ALT` | octave down, up |
-| `SPACE` `BKSP` `ENTER` `TAB` | PLAY, REC, SAVE, SEL: what each does in the synth is on the key map |
-| `ESC` | HOME; held a second, back to the deck |
-| `FN` + `H` | the key map, on and off (`FN` and `SYM` are layers the keyboard keeps to itself: `FN` + `1`-`4` reach a program as F1-F4) |
-| `FN` + `S D` | volume |
-
-`zerowave` opens the **deck**: one synth a card, left and right (or `Z` `C`) to deal the next, `ENTER` to play it.
-`zerowave effin` opens a synth directly. What a synth saves (its settings, its user presets) is kept in
-`~/.local/share/zerowave/<synth>/`.
-
-On a computer the simulator takes the same keys by position: Option is `ALT`, F1-F4 are `FN` + `1`-`4`, the key left
-of 1 is `FN` + `H`.
-
-## Installing it
-
-Over SSH, from a checkout (the host as in your `~/.ssh/config`):
+You need nothing but the CardputerZero, connected to Wi-Fi. On it, open the **CLI** app (the terminal, in the
+launcher) and type these two lines, pressing `ENTER` after each:
 
 ```sh
-tools/cp0-install.sh cardputer
+wget https://github.com/Santein/zerowave/releases/latest/download/zerowave_arm64.deb
+sudo apt install ./zerowave_arm64.deb
 ```
 
-It builds for the device if needed and copies the program, its synths and cards to `~/.local/opt/zerowave`, no root
-needed: an update is the same command. Once, on the CardputerZero, put it in the launcher:
+The second line asks for the CardputerZero's password (the one you log in with). When it is done, leave the CLI
+(type `exit`): **Zerowave** is in the launcher, with its icon, next to the other apps. Open it.
+
+- **To update it**, run the same two lines again: the latest version replaces the one you have.
+- **To remove it**: `sudo apt remove zerowave`. What the synths saved (your presets) stays in
+  `~/.local/share/zerowave/` until you delete it.
+
+<details>
+<summary><b>From a computer, over SSH</b> (for developers, or to install a build of your own)</summary>
+
+From a checkout of this repository (see [Building it](#building-it)), with your CardputerZero reachable over SSH:
+
+```sh
+tools/cp0-install.sh cardputer        # the SSH host as in your ~/.ssh/config
+```
+
+It builds for the device if needed, then copies the program, its synths and their cards to `~/.local/opt/zerowave`
+on the CardputerZero, without root: an update is the same command. The first time, it prints the one command to run
+on the device to put Zerowave in the launcher:
 
 ```sh
 sudo sh ~/.local/opt/zerowave/zerowave-launch --install
 ```
 
-Or as a package: `make deb`, then `sudo apt install ./zerowave_<version>_arm64.deb` on the device. Either way the
-user it runs as needs the `input` and `video` groups (the CardputerZero's own user has them). What it prints goes to
-`~/.cache/zerowave.log`.
+Or copy `dist/zerowave_<version>_arm64.deb` (from `make deb`) over and `sudo apt install` it, as above.
+</details>
+
+## Playing it
+
+Zerowave opens on **the deck**: one synth a card, with its picture, its name and what it is.
+
+<p align="center">
+  <img src="docs/media/deck.png" width="720" alt="The deck: CARPENTERIAN's card, its screen, its name in orange and what it is">
+</p>
+
+`LEFT` and `RIGHT` (`FN` + `Z` and `FN` + `C`, or simply `Z` and `C`, or `A` and `D`) deal the next card; `ENTER`
+plays the synth. In a synth, **hold `ESC` for a second** to put it back and return to the deck. `ESC` on the deck
+closes Zerowave.
+
+In a synth:
+
+| Keys | What they do |
+| --- | --- |
+| `A` `S` `D` `F` `G` `H` `J` `K` `L` | the white keys, C D E F G A B C D, as on a piano |
+| `W` `E` `T` `Y` `U` `O` `P` | the black keys, above them: C# D# F# G# A# C# D# |
+| `1` `2` · `3` `4` · `5` `6` · `7` `8` | the four knobs, down and up. Held, they keep turning, faster after a second; with `SHIFT`, five steps at a time |
+| `9` `0` | the sounds (PRESETS), previous and next |
+| `FN` + `1` `2` · `FN` + `3` `4` | SELECT and ALGORITHM, the FM-1's two big encoders: what they turn is on the key map |
+| `Z` `X` `C` `V` `B` `N` `M` | the synth's pages (its EDIT, GLO, ENV, LFO, FX, SEQ, ARP buttons) |
+| `CTRL` · `ALT` | an octave down, an octave up |
+| `SPACE` · `BACKSPACE` · `ENTER` · `TAB` | the FM-1's PLAY, REC, SAVE and SEL: what each does in the synth is in the table below and on the key map |
+| `ESC` | HOME; held a second, back to the deck |
+| `FN` + `H` | the key map, on and off |
+| `FN` + `S` · `FN` + `D` | volume down, up |
+
+The number keys are the knobs of the page that is open, and the stub names them: on EFFIN's AMP page `1` `2` is
+GAIN, on its STOMP page it is COMP. A synth remembers its sounds and settings (and Zerowave the page you left it on),
+so it opens the next time as you left it.
+
+## The synths
+
+Ten instruments, all made for [Emuwave](https://github.com/Santein/emuwave) and each in its own repository, built
+here from it (`instruments/`, as submodules). The middle columns say what the FM-1's PLAY, REC and SEL do in each,
+on `SPACE`, `BACKSPACE` and `TAB`.
+
+| Synth | What it is | `SPACE` | `BACKSPACE` | `TAB` | One core |
+| --- | --- | --- | --- | --- | --- |
+| **[CARPENTERIAN](https://github.com/Santein/fm1-carpenterian)** | A night synthesizer in the manner of the one-man horror and action scores of the late seventies and eighties | drums | hold | | 12% |
+| **[COSMIQUE](https://github.com/Santein/fm1-cosmique)** | A space disco machine: a string machine and a sequenced bass sent into orbit | drums | hold | liftoff | 13% |
+| **[EFFIN GUITARS](https://github.com/Santein/fm1-effin)** | An electric guitar: six plucked strings, real pickups, a pedalboard, a two-stage amp and a cab. Twelve styles, clean to heavy metal | boost | palm mute | tap tempo | 12% |
+| **[HARDER BETTER FARTER STRONGER](https://github.com/Santein/fm1-farter)** | A fart synthesizer: every fart played, none sampled. Cheeks, pressure, juice and a room, and a beat to fart along to | beat | | let one rip | 16% |
+| **[HOLLY JOLLY XMAS](https://github.com/Santein/fm1-hollyjolly)** | A machine to write Christmas songs on: an eight-voice orchestra, a bass line, a top voice, sleigh bells and snow | drums | hold | magic | 13% |
+| **[KILT](https://github.com/Santein/fm1-kilt)** | The Highland bagpipes: a bright, nasal chanter (or up to four pipers) over two tenor drones and a bass drone | drums | | | 15% |
+| **[LA DISCO GIGIQUE](https://github.com/Santein/fm1-gigique)** | An Italodisco machine: a six-voice supersaw polysynth, an AUTO BASS that runs octaves under your chords, and the drums | drums | hold | | 14% |
+| **[NASTRO](https://github.com/Santein/fm1-nastro)** | A tape-loop instrument: a 1970s reel-to-reel deck that records what you play into a loop of tape, and lets it wear | motor | record, overdub | half speed | 8% |
+| **[ROBOTIQUE](https://github.com/Santein/fm1-robotique)** | A French-touch robot synth: a six-voice Juno through one big filter, a talk box that sings U O A E I, and the pump | beat | hold | | 6% |
+| **[TOKYO TWILIGHT](https://github.com/Santein/fm1-citypop)** | A Japanese City Pop machine: an eight-voice FM electric piano in the DX manner, with an analog layer for brass | drums | hold | tom fill | 10% |
+
+*One core*: how much of one of the CardputerZero's four cores each synth takes to play a six-note chord over its
+beat, measured on the device. Even the heaviest leaves the other three cores, and most of the first, free.
+
+<p align="center">
+  <img src="docs/media/synths.png" width="860" alt="The ten synths on Zerowave, each with a chord held: their own screens on the left, their stubs on the right in their own colours">
+</p>
+
+More are coming: the other Emuwave instruments as their repositories come out, then the synths of fm1-dock's catalog.
+How to add one is [below](#adding-a-synth).
 
 ## Building it
 
 ```sh
 git clone --recurse-submodules https://github.com/Santein/zerowave
 cd zerowave
-make            # the simulator: build/sim/zerowave (needs SDL3: brew install sdl3)
-make check      # every synth played headless from tests/: a WAV and the card's screens in build/check
-make deb        # the CardputerZero's build and its package, dist/zerowave_<version>_arm64.deb (needs Docker)
+make            # the simulator: build/sim/zerowave, to play on a computer (needs SDL3: brew install sdl3)
+make check      # every synth played headless from tests/: a WAV and screenshots of each, in build/check
+make cp0        # the CardputerZero's build, build/cp0 (needs Docker)
+make deb        # and its package, dist/zerowave_<version>_arm64.deb
 ```
 
-`make cp0` builds for the device in a `debian:trixie` arm64 container, the CardputerZero's own Debian, so the
-binaries link against what is on it. `zerowave --render <synth> <script> <out.wav> [dir]` plays a script without a
-screen or a sound card, as fast as it renders (`tests/effin.script` shows the commands).
+`make cp0` builds in a `debian:trixie` arm64 container, the CardputerZero's own Debian, so what it builds links
+against what is on the device. The simulator takes the same keys by position: Option is `ALT`, Cmd is `FN`, F1 to F4
+are `FN` + `1` to `4`, and the key left of `1` is `FN` + `H`.
+
+Without a screen or a sound card, `zerowave --render <synth> <script> <out.wav> [dir]` plays a script as fast as it
+renders: lines like `1500 down A`, `2000 tap SPACE`, `3000 shot chord` (see `tests/`). With `ZEROWAVE_FILM=<dir>` it
+also keeps every frame, 30 a second; `tools/film.py` makes the video at the top from them.
 
 ## How it works
 
 | | |
 | --- | --- |
-| `src/host.c` | fm1-dock's service table (`hb_host_t`): the module's 240 x 240 screen with fm1-dock's own drawing and font, its settings and banks as files, the time, one core |
-| `src/shell.c` | the card: Zerowave's face for a synth and its keys |
+| `src/host.c` | what fm1-dock's firmware gives a module (`hb_host_t`): its 240 x 240 screen, drawn with fm1-dock's own drawing code and font; its settings and banks, as files; the time; one lock, so the sound thread and the keys never meet inside it |
+| `src/shell.c` | the card: Zerowave's face for a synth, and its keys |
 | `src/library.c` | the deck |
-| `src/draw.c` | Zerowave's drawing: a 5 x 7 font, rules, perforations, and the synth's screen brought to 170 x 170 by area averaging |
-| `src/plat_cp0.c` | the CardputerZero: fbdev, evdev (grabbed while it runs), ALSA in 256-frame periods |
+| `src/draw.c` | Zerowave's own drawing: a 5 x 7 font, rules, perforations, and the synth's screen brought to 170 x 170 by averaging |
+| `src/plat_cp0.c` | the CardputerZero: the screen (fbdev), the keyboard (evdev, shared with the launcher), the sound (ALSA, 256-frame periods, on a thread of its own) and the backlight, kept on |
 | `src/plat_sdl.c` | the simulator, on SDL3 |
-| `cards/<synth>.card` | what Zerowave knows of a synth that its module does not say: its pages, its knobs' names, its colour |
+| `cards/<synth>.card` | what Zerowave knows of a synth that its module does not say: its pages and knobs' names, its colour, what its buttons do (`tools/card.py` writes it from the synth's README) |
 | `instruments/<synth>` | the synth's own repository, a submodule |
+| `assets/` | the launcher's icon and entry, and `zerowave-launch`, which the launcher runs |
 
-A module is built as a shared object whose one export is its descriptor (`hb_module`), with the flags fm1-dock builds
-it with where they matter (single-precision floats, no fused multiply-adds). Its `render()` runs in the sound thread
-and nothing else of it at the same time, as in the FM-1's audio interrupt; `draw()` runs beside it, as on the FM-1.
+Each synth is built as a shared library (`mods/<synth>.so`) whose one export is its module, with the flags fm1-dock
+builds it with where they matter (single-precision floats, no fused multiply-adds), and Zerowave loads the one you
+pick. Its `render()` runs in the sound thread and nothing else of it at the same time, as in the FM-1's audio
+interrupt; its `draw()` runs beside it, as on the FM-1, and the screen is redrawn 60 times a second.
+
+The keyboard's `FN` and `SYM` are layers the keyboard keeps to itself: no program ever sees them pressed. So `FN` +
+a key reaches Zerowave as what that layer makes of it: `FN` + `1` is F1, `FN` + `H` is HELP, `FN` + `S` is volume down.
 
 ## Adding a synth
 
-1. `git submodule add <its repository> instruments/<id>` (its `.c` files at the top, as fm1-dock modules have them)
-2. `cards/<id>.card`: its title, colour and pages (see `cards/effin.card`)
-3. `tests/<id>.script`, and `<id>` in the Makefile's `SYNTHS`
-4. `make check`, and look at what it rendered
+1. `git submodule add <its repository> instruments/<id>`: an fm1-dock module, its `.c` files at the top
+2. `python3 tools/card.py instruments/<id>` writes `cards/<id>.card` from its `instrument.json` and the pages table of
+   its README; read it, and say in `tools/card.py`'s `EXTRA` what its buttons do
+3. `make check`, and look at what it drew in `build/check/<id>/` (give it a script of its own, `tests/<id>.script`,
+   if the default one does not show it well)
+
+A card, line by line:
+
+```
+title = EFFIN GUITARS
+by = Emuwave
+kind = ELECTRIC GUITAR
+accent = #ff5a28
+blurb = An electric guitar: six plucked strings, ...
+opens = 3                                             the page the synth opens on
+page = EDIT GUITAR | PICKUP | PICK | SUSTAIN | MUTE   its button, the page's name, KNOB1 to KNOB4; on Z X C V B N M
+spin = WAH | BEND | STYLE                             what SELECT, ALGORITHM and PRESETS turn
+play = BOOST                                          and what PLAY, REC, SAVE and SEL do
+```
 
 ## Status
 
-Built and checked on the simulator and headless, in macOS and in arm64 Linux, and on a CardputerZero: there EFFIN
-GUITARS renders 16 s in 1.8 s, about a ninth of one core. Its screen (fbdev, 320 x 170, 16 bits), its speaker (ALSA's default,
-PipeWire) and its keyboard are as `plat_cp0.c` expects.
+Played on a CardputerZero (Debian 13, kernel 6.18), from its launcher: screen, speaker and keyboard as `plat_cp0.c`
+expects, all ten synths measured there. Checked headless in macOS and in arm64 Linux, and in the simulator. EFFIN
+GUITARS was compared with the FM-1's own firmware in Emuwave's emulator: the same partials, the same spectrum.
+
+Not tried yet: a MIDI keyboard plugged into the CardputerZero (the synths understand MIDI; Zerowave does not listen
+for it yet). If you run Zerowave, please say how it went in an issue.
 
 ## Credits and licences
 
-Zerowave is GPL-3.0-only (`LICENSE`). It builds on [fm1-dock](https://github.com/joakimeriksson/fm1-dock)
-(GPL-3.0-only, Joakim Eriksson and its contributors): its module interface, `hb_module.h`, and its drawing and font
-(`gfx.c` by Leo Kuroshita, Hügelton Instruments; Terminus) are what `host.c` gives a module. Each synth keeps its
-own licence and author, in its own repository under `instruments/`.
+Zerowave is GPL-3.0-only ([LICENSE](LICENSE)), made by [Santein](https://github.com/Santein). It builds on
+[fm1-dock](https://github.com/joakimeriksson/fm1-dock) (GPL-3.0-only, Joakim Eriksson and its contributors): its
+module interface, `hb_module.h`, and its drawing and font (`gfx.c` by Leo Kuroshita, Hügelton Instruments; Terminus)
+are what `host.c` gives a module. Each synth keeps its own licence and author, in its own repository under
+`instruments/`.
 
 "M-VAVE" and "FM-1" are M-VAVE's names; "M5Stack" and "CardputerZero" are M5Stack's. Zerowave is not affiliated with,
 made or endorsed by either.

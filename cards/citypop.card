@@ -1,0 +1,17 @@
+# TOKYO TWILIGHT (instruments/citypop): made by tools/card.py from its instrument.json and README
+title = TOKYO TWILIGHT
+short = TWILIGHT
+by = Emuwave
+kind = CITY POP MACHINE
+accent = #3cdcd7
+blurb = A Japanese City Pop machine: an eight-voice FM electric piano in the DX manner with its tine ping and an analog layer for brass.
+page = EDIT FM PIANO | RATIO | INDEX | TINE | LAYER
+page = GLO FILTER | CUTOFF | RESO | ENV | DECAY
+page = ENV AMP | ATTACK | DECAY | SUSTAIN | RELEASE
+page = LFO AUTO BASS | BASS | LINE | TONE | SNAP
+page = FX FX | CHORUS | ECHO | FEEDBK | VIBRATO
+page = SEQ BEAT | CHORD | TEMPO | DRUMS | KIT
+spin = BASS LINE | INDEX | SOUND
+play = DRUMS
+rec = HOLD
+sel = TOM FILL

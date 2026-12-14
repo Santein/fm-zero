@@ -2,10 +2,13 @@
 #   make                 on a Mac (or a Linux desktop): the simulator, build/sim/zerowave, with SDL3
 #   make cp0             the CardputerZero's build, build/cp0/ (aarch64 Linux), in Docker (debian:trixie, arm64)
 #   make deb             that build as a Debian package, dist/zerowave_<version>_arm64.deb, for the device's apt
-#   make check           every synth played headless from tests/<synth>.script: a WAV and the card's screens
-# A synth is instruments/<id>/ (an fm1-dock module's sources) with cards/<id>.card beside it: SYNTHS lists them.
-VERSION := 0.1.0
-SYNTHS  := effin
+#   make check           every synth played headless from tests/<synth>.script (or tests/default.script): a WAV and
+#                        the card's screens
+# A synth is instruments/<id>/ (an fm1-dock module's sources, its own repository as a submodule) with cards/<id>.card
+# beside it. local/<id>/ (not in git: tools/local.sh) is the same for a synth whose repository is not out yet.
+VERSION := 0.2.0
+SYNTHS  := $(sort $(notdir $(patsubst %/,%,$(dir $(wildcard instruments/*/*.c local/*/*.c)))))
+srcdir   = $(if $(wildcard instruments/$(1)/*.c),instruments/$(1),local/$(1))
 PLAT    ?= sim
 OUT     := build/$(PLAT)
 DOCK    := vendor/fm1-dock
@@ -36,17 +39,18 @@ all: $(OUT)/zerowave $(foreach s,$(SYNTHS),$(OUT)/mods/$(s).so $(OUT)/cards/$(s)
 $(OUT)/zerowave: $(SRC) src/zw.h | $(OUT)
 	$(CC) $(CFLAGS) $(WARN) $(INC) -o $@ $(SRC) $(LIBS)
 
-$(OUT)/mods/%.so: instruments/%/*.c | $(OUT)
+.SECONDEXPANSION:
+$(OUT)/mods/%.so: $$(wildcard $$(call srcdir,%)/*.c) $$(wildcard $$(call srcdir,%)/*.h) | $(OUT)
 	@mkdir -p $(OUT)/mods
-	$(CC) $(MODFLAGS) $(INC) -Iinstruments/$* -o $@ $(wildcard instruments/$*/*.c)
+	$(CC) $(MODFLAGS) $(INC) -I$(call srcdir,$*) -o $@ $(wildcard $(call srcdir,$*)/*.c)
 
-$(OUT)/cards/%.card: cards/%.card | $(OUT)
+$(OUT)/cards/%.card: $$(if $$(wildcard cards/%.card),cards/%.card,local/%/%.card) | $(OUT)
 	@mkdir -p $(OUT)/cards
 	cp $< $@
 
 $(OUT)/cards/%.thumb: tools/thumb.py | $(OUT)
 	@mkdir -p $(OUT)/cards
-	python3 tools/thumb.py instruments/$*/screen_$*.png $@
+	python3 tools/thumb.py $(call srcdir,$*)/screen_$*.png $@
 
 $(OUT):
 	mkdir -p $@
@@ -62,8 +66,8 @@ deb: cp0
 
 check: all
 	@rm -rf build/check && mkdir -p build/check
-	@for s in $(SYNTHS); do mkdir -p build/check/$$s; \
-	  XDG_DATA_HOME=$(CURDIR)/build/check/data ZEROWAVE_ROOT=$(OUT) $(OUT)/zerowave --render $$s tests/$$s.script build/check/$$s/$$s.wav build/check/$$s || exit 1; \
+	@for s in $(SYNTHS); do mkdir -p build/check/$$s; t=tests/$$s.script; [ -f $$t ] || t=tests/default.script; \
+	  XDG_DATA_HOME=$(CURDIR)/build/check/data ZEROWAVE_ROOT=$(OUT) $(OUT)/zerowave --render $$s $$t build/check/$$s/$$s.wav build/check/$$s || exit 1; \
 	  python3 tools/ppm2png.py build/check/$$s/*.ppm; done
 	@ZEROWAVE_ROOT=$(OUT) $(OUT)/zerowave --deck-shot build/check/deck.ppm && python3 tools/ppm2png.py build/check/deck.ppm
 

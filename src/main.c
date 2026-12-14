@@ -7,7 +7,10 @@
  *                         play a script without a screen or a sound card, as fast as it renders: the sound into a WAV,
  *                         the card (320 x 170) into PPMs where the script says `shot NAME`. A script's lines:
  *                         `<ms> down|up <KEY>`, `<ms> tap <KEY>`, `<ms> midi 90 3c 64`, `<ms> shot <name>`, `<ms> end`;
- *                         KEY as below (A, 1, SPACE, ESC ...)
+ *                         KEY as below (A, 1, SPACE, ESC ...). With ZEROWAVE_FILM=<dir>, every frame too, 30 a
+ *                         second, into <dir>/f00000.ppm ... (the README's film is made of them: tools/film.py)
+ *   zerowave --deck-film <script> <dir>
+ *                         the deck, played from a script of `<ms> tap <KEY>` lines, filmed the same way
  * The synths are in <root>/mods/<synth>.so, their cards in <root>/cards; root is ZEROWAVE_ROOT, or where this program is. */
 #include <limits.h>
 #include <stdio.h>
@@ -104,6 +107,32 @@ static int key_named(const char *s)
     return K_NONE;
 }
 
+/* ZEROWAVE_FILM: the screen as it is shown, 30 frames a second of the sound's time */
+static const char *film_dir;
+static unsigned film_n;
+static void film_frame(void)
+{
+    char path[PATH_MAX + 32];
+    snprintf(path, sizeof path, "%s/f%05u.ppm", film_dir, film_n++);
+    write_ppm(path);
+}
+
+static void render_block(FILE *out, int16_t *buf, uint32_t *next_draw)
+{
+    host_render(buf, ZW_BLOCK);
+    fwrite(buf, 2, ZW_BLOCK * 2, out);
+    frames_done += ZW_BLOCK;
+    shell_tick(render_ms());
+    if (render_ms() >= *next_draw) {
+        host_draw(0);
+        *next_draw = render_ms() + 16u;
+    }
+    while (film_dir && (uint64_t)film_n * 1000u < (uint64_t)render_ms() * 30u) {
+        shell_paint(screen, render_ms());
+        film_frame();
+    }
+}
+
 static int render(const char *id, const char *script, const char *wav, const char *shots)
 {
     card_t *c = calloc(1, sizeof *c);
@@ -116,6 +145,9 @@ static int render(const char *id, const char *script, const char *wav, const cha
         return 1;
     }
     host_set_clock(render_ms);
+    film_dir = getenv("ZEROWAVE_FILM");
+    if (film_dir && !*film_dir)
+        film_dir = 0;
     if (open_synth(id, c))
         return 1;
     shell_open(c);
@@ -126,27 +158,16 @@ static int render(const char *id, const char *script, const char *wav, const cha
         char what[16] = "", arg[64] = "";
         if (line[0] == '#' || sscanf(line, "%u %15s %63s", &at, what, arg) < 2)
             continue;
-        while (render_ms() < at) {              /* the sound up to the event, the screen drawn as the main loop would */
-            host_render(buf, ZW_BLOCK);
-            fwrite(buf, 2, ZW_BLOCK * 2, out);
-            frames_done += ZW_BLOCK;
-            shell_tick(render_ms());
-            if (render_ms() >= next_draw) {
-                host_draw(0);
-                next_draw = render_ms() + 16u;
-            }
-        }
+        while (render_ms() < at)                /* the sound up to the event, the screen drawn as the main loop would */
+            render_block(out, buf, &next_draw);
         if (!strcmp(what, "down") || !strcmp(what, "tap"))
             shell_key(key_named(arg), 1);
         if (!strcmp(what, "up"))
             shell_key(key_named(arg), 0);
         if (!strcmp(what, "tap")) {             /* held as long as a finger does, the sound going on meanwhile */
             uint32_t until = render_ms() + 120u;
-            while (render_ms() < until) {
-                host_render(buf, ZW_BLOCK);
-                fwrite(buf, 2, ZW_BLOCK * 2, out);
-                frames_done += ZW_BLOCK;
-            }
+            while (render_ms() < until)
+                render_block(out, buf, &next_draw);
             shell_key(key_named(arg), 0);
         }
         if (!strcmp(what, "shot") && shots) {
@@ -252,11 +273,42 @@ static int deck(void)
     }
 }
 
+static int deck_film(const char *script, const char *dir)
+{
+    FILE *in = fopen(script, "r");
+    char line[128];
+    uint32_t t = 0;
+    if (!in)
+        return 1;
+    film_dir = dir;
+    library_open(root);
+    while (fgets(line, sizeof line, in)) {
+        unsigned at;
+        char what[16] = "", arg[32] = "";
+        if (line[0] == '#' || sscanf(line, "%u %15s %31s", &at, what, arg) < 2)
+            continue;
+        for (; t < at; t += 1000u / 30u) {
+            library_paint(screen, t + 1000u);
+            film_frame();
+        }
+        if (!strcmp(what, "tap")) {
+            library_key(key_named(arg), 1);
+            library_key(key_named(arg), 0);
+        }
+        if (!strcmp(what, "end"))
+            break;
+    }
+    fclose(in);
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
     find_root(argv[0]);
     if (argc >= 5 && !strcmp(argv[1], "--render"))
         return render(argv[2], argv[3], argv[4], argc > 5 ? argv[5] : 0);
+    if (argc >= 4 && !strcmp(argv[1], "--deck-film"))
+        return deck_film(argv[2], argv[3]);
     if (argc >= 3 && !strcmp(argv[1], "--deck-shot")) {   /* the deck as it opens, into a PPM */
         library_open(root);
         library_paint(screen, 1000);

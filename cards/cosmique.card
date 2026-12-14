@@ -1,0 +1,16 @@
+# COSMIQUE (instruments/cosmique): made by tools/card.py from its instrument.json and README
+title = COSMIQUE
+by = Emuwave
+kind = SPACE DISCO MACHINE
+accent = #b45cff
+blurb = A space disco machine, in the manner of the late-seventies records that sent a string machine and a sequenced bass into orbit.
+page = EDIT ORCHESTRA | WAVE | DETUNE | OCTAVE | ENSEMBLE
+page = GLO SHAPE | CUTOFF | RESO | ATTACK | RELEASE
+page = ENV THE BASS | BASS | LINE | TONE | DECAY
+page = LFO THE LEAD | LEAD | GLIDE | VIBRATO | TONE
+page = FX SPACE | REVERB | ECHO | PHASER | SWEEP
+page = SEQ BEAT | TEMPO | DRUMS | KIT | STARS
+spin = BASS LINE | CUTOFF | SOUND
+play = DRUMS
+rec = HOLD
+sel = LIFTOFF

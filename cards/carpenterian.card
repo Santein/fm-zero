@@ -1,0 +1,15 @@
+# CARPENTERIAN (instruments/carpenterian): made by tools/card.py from its instrument.json and README
+title = CARPENTERIAN
+by = Emuwave
+kind = NIGHT SYNTHESIZER
+accent = #ff6418
+blurb = A night synthesizer in the manner of the one-man horror and action scores of the late seventies and eighties.
+page = EDIT OSCILLATORS | WAVE | DETUNE | SUB | PIANO
+page = GLO FILTER | CUTOFF | RESO | ENV | DECAY
+page = ENV AMP | ATTACK | DECAY | SUSTAIN | RELEASE
+page = LFO THE PULSE | PULSE | PATTERN | TONE | OCTAVE
+page = FX FX | REVERB | ECHO | CHORUS | DRIFT
+page = SEQ BEAT | TEMPO | METER | DRUMS | KIT
+spin = PATTERN | CUTOFF | SOUND
+play = DRUMS
+rec = HOLD

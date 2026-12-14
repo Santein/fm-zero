@@ -1,0 +1,17 @@
+# HOLLY JOLLY XMAS (instruments/hollyjolly): made by tools/card.py from its instrument.json and README
+title = HOLLY JOLLY XMAS
+short = HOLLY JOLLY
+by = Emuwave
+kind = CHRISTMAS SONG MACHINE
+accent = #e8333a
+blurb = A machine to write Christmas songs on: an eight-voice orchestra, a bass line, a top voice, sleigh bells and snow.
+page = EDIT ORCHESTRA | WAVE | DETUNE | OCTAVE | ENSEMBLE
+page = GLO SHAPE | CUTOFF | RESO | ATTACK | RELEASE
+page = ENV THE BASS | BASS | LINE | TONE | DECAY
+page = LFO THE TOP | TOP | VOICE | GLIDE | VIBRATO
+page = FX FX | REVERB | ECHO | VINYL | WARMTH
+page = SEQ BEAT | TEMPO | DRUMS | KIT | SNOW
+spin = BASS LINE | CUTOFF | SOUND
+play = DRUMS
+rec = HOLD
+sel = MAGIC

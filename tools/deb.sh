@@ -12,7 +12,14 @@ VER="$1"
 PKG="$(mktemp -d)/zerowave"
 mkdir -p "$PKG/DEBIAN" "$PKG/usr/lib/zerowave" "$PKG/usr/bin" "$PKG/usr/share/APPLaunch/applications" \
          "$PKG/usr/share/APPLaunch/share/images" "$PKG/usr/share/doc/zerowave"
-cp -r build/cp0/zerowave build/cp0/mods build/cp0/cards "$PKG/usr/lib/zerowave/"
+# the program and the synths that have their own repository (instruments/), not those built from local/
+mkdir -p "$PKG/usr/lib/zerowave/mods" "$PKG/usr/lib/zerowave/cards"
+cp build/cp0/zerowave "$PKG/usr/lib/zerowave/"
+for d in instruments/*/; do
+  ID="$(basename "$d")"
+  cp "build/cp0/mods/$ID.so" "$PKG/usr/lib/zerowave/mods/"
+  cp "build/cp0/cards/$ID.card" "build/cp0/cards/$ID.thumb" "$PKG/usr/lib/zerowave/cards/"
+done
 ln -s ../lib/zerowave/zerowave "$PKG/usr/bin/zerowave"
 cp assets/zerowave.png "$PKG/usr/share/APPLaunch/share/images/zerowave_100.png"
 cp README.md LICENSE "$PKG/usr/share/doc/zerowave/"

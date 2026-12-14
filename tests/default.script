@@ -1,0 +1,29 @@
+# Any synth: its splash played out, a key to skip what is left of it, the card; a chord, two knobs turned, the first
+# page, a line over the chord, the key map
+4000 shot splash
+8000 tap SPACE
+8300 tap SPACE
+9000 shot home
+9100 down A
+9130 down G
+9160 down K
+10500 shot chord
+10600 tap Z
+10800 tap 2
+10900 tap 2
+11000 tap 4
+11300 shot page
+12000 up A
+12000 up G
+12000 up K
+12200 down D
+12500 up D
+12500 down G
+12800 up G
+12800 down J
+13400 shot line
+13600 up J
+14000 tap HELP
+14200 shot keys
+14300 tap HELP
+15000 end

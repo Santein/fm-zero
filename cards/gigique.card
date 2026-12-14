@@ -1,0 +1,17 @@
+# LA DISCO GIGIQUE (instruments/gigique): made by tools/card.py from its instrument.json and README
+title = LA DISCO GIGIQUE
+short = GIGIQUE
+by = Emuwave
+kind = ITALODISCO MACHINE
+accent = #ff3caa
+blurb = An Italodisco machine: a six-voice supersaw polysynth, an AUTO BASS that runs octaves under your chords, and the drums.
+page = EDIT OSC | WAVE | DETUNE | OCTAVE | GLIDE
+page = GLO FILTER | CUTOFF | RESO | ENV | DECAY
+page = ENV AMP | ATTACK | DECAY | SUSTAIN | RELEASE
+page = LFO AUTO BASS | BASS | LINE | TONE | SNAP
+page = FX FX | CHORUS | ECHO | FEEDBACK | VIBRATO
+page = SEQ BEAT | ARP | TEMPO | DRUMS | KIT
+opens = 4
+spin = BASS LINE | CUTOFF | SOUND
+play = DRUMS
+rec = HOLD

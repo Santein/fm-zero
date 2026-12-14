@@ -1,0 +1,16 @@
+# ROBOTIQUE (instruments/robotique): made by tools/card.py from its instrument.json and README
+title = ROBOTIQUE
+by = Emuwave
+kind = FRENCH-TOUCH ROBOT
+accent = #ecba48
+blurb = A French-touch robot synth: a six-voice Juno through one big filter, a talk box that sings U O A E I, and the pump.
+page = EDIT OSC | WAVE | DETUNE | SUB | GLIDE
+page = GLO FILTER | CUTOFF | RESO | ENV | DECAY
+page = ENV AMP | ATTACK | DECAY | SUSTAIN | RELEASE
+page = LFO TALK BOX | TALK | VOWEL | MOVE | RATE
+page = FX FX | PHASER | CHORUS | DRIVE | PUMP
+page = SEQ BEAT | ARP | TEMPO | KICK | PERC
+opens = 2
+spin = MOUTH | CUTOFF | SOUND
+play = BEAT
+rec = HOLD
