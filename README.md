@@ -60,10 +60,10 @@ Press **`FN` + `H`** at any time and the whole keyboard is drawn, with what ever
 
 ## Install it on the CardputerZero
 
-FM-Zero has been submitted to the **CardputerZero Store** (`app-builder.json` is its listing, `store/` its pictures):
-once it is approved, search the Store for **FM-Zero**, or its code **`FMZR`**, and install it from there.
+FM-Zero is in the **CardputerZero Store**: on the CardputerZero, open the Store, search for **FM-Zero** (or its
+code **`FMZR`**) and install it. It lands in the launcher, with its icon, next to the other apps.
 
-Until then, or without the Store, you need nothing but the CardputerZero, connected to Wi-Fi. On it, open the
+Without the Store, you need nothing but the CardputerZero, connected to Wi-Fi. On it, open the
 **CLI** app (the terminal, in the launcher) and type these two lines, pressing `ENTER` after each:
 
 ```sh
