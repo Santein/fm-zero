@@ -29,6 +29,15 @@ EXTRA = {
                          "ARP FREEZE",
                          "LFO ERASE (TWICE)"]},
     "robotique": {"opens": 2, "kind": "FRENCH-TOUCH ROBOT", "blurb": "A French-touch robot synth: a six-voice Juno through one big filter, a talk box that sings U O A E I, and the pump.", "spin": "MOUTH | CUTOFF | SOUND", "play": "BEAT", "rec": "HOLD"},
+    "damnfine": {"short": "DAMN FINE", "kind": "A SMALL-TOWN DREAM", "spin": "BASS LINE | TONE | ROOM", "play": "BAND", "rec": "HOLD", "sel": "EVENT"},
+    "getintherobot": {"short": "ROBOT", "kind": "GIANT-ROBOT SYNTHESIZER", "spin": "SYNC | TONE | SOUND", "play": "BEAT", "rec": "HOLD", "sel": "BOARD"},
+    "pazziate": {"short": "PAZZIATE", "kind": "STREET BAND", "blurb": "A Neapolitan street band on your keys: you play the tune on mandolin, voice or accordion, the band plays around you.", "spin": "STYLE | TEMPO | SCENE", "play": "THE BAND", "rec": "FINALE", "sel": "PAZZIATA",
+                 "pages": ["EDIT THE VOICE | CHITARRA | SECONDA | TAMMORRA | PAZZIA",
+                           "SEQ STYLE | CHITARRA | SECONDA | TAMMORRA | PAZZIA",
+                           "LFO MINOR/MAJOR | CHITARRA | SECONDA | TAMMORRA | PAZZIA",
+                           "FX THE PLACE | CHITARRA | SECONDA | TAMMORRA | PAZZIA",
+                           "ARP GIRO/A MANO | CHITARRA | SECONDA | TAMMORRA | PAZZIA",
+                           "ENV HOLD | CHITARRA | SECONDA | TAMMORRA | PAZZIA"]},
 }
 
 

@@ -1,20 +1,20 @@
 {
   "package_name": "fm-zero",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "app_name": "FM-Zero",
   "bin_name": "fm-zero",
-  "description": "Ten synthesizers made for the M-VAVE FM-1, running natively on the CardputerZero.",
+  "description": "Thirteen synthesizers made for the M-VAVE FM-1, running natively on the CardputerZero.",
   "store": {
-    "summary": "Ten FM-1 synths on your keyboard: guitar, bagpipes, disco, Christmas, tape loops",
-    "description": "FM-Zero puts ten synthesizers in your pocket. They were written for the M-VAVE FM-1 (as fm1-dock modules) and run here natively, sounding exactly as they do on the FM-1, each with its own animated screen: an electric guitar with a pedalboard and an amp, Highland bagpipes, an Italodisco machine, space disco, City Pop FM piano, a horror-score night synth, a French-touch robot with a talk box, a Christmas orchestra, a 1970s tape-loop deck, and a fart synthesizer.\n\nEvery synth is a card: its own screen on the left, and on the right a stub with its pages and its four knobs, named. Play the notes on A to L (black keys on the row above), turn the knobs with 1 to 8, change sound with 9 and 0, open its pages with Z to M. SPACE, BACKSPACE, ENTER and TAB are the FM-1's PLAY, REC, SAVE and SEL: drums, hold, loops. FN + H draws the whole keyboard with what every key does. Hold ESC to go back to the deck and pick another. Each synth keeps your sounds and settings.\n\nFree software (GPL-3.0). Each synth uses 6 to 16% of one core.",
+    "summary": "Thirteen FM-1 synths on your keyboard: guitar, bagpipes, disco, robots, street band",
+    "description": "FM-Zero puts thirteen synthesizers in your pocket. They were written for the M-VAVE FM-1 (as fm1-dock modules) and run here natively, sounding exactly as they do on the FM-1, each with its own animated screen: an electric guitar with a pedalboard and an amp, Highland bagpipes, an Italodisco machine, space disco, City Pop FM piano, a horror-score night synth, a French-touch robot with a talk box, a Christmas orchestra, a 1970s tape-loop deck, a giant-robot synth that goes berserk, a Neapolitan street band that follows your tune, a small-town dream behind red curtains, and a fart synthesizer.\n\nEvery synth is a card: its own screen on the left, and on the right a stub with its pages and its four knobs, named. Play the notes on A to L (black keys on the row above), turn the knobs with 1 to 8, change sound with 9 and 0, open its pages with Z to M. SPACE, BACKSPACE, ENTER and TAB are the FM-1's PLAY, REC, SAVE and SEL: drums, hold, loops. FN + H draws the whole keyboard with what every key does. Hold ESC to go back to the deck and pick another. Each synth keeps your sounds and settings.\n\nFree software (GPL-3.0). Each synth uses 6 to 16% of one core.",
     "categories": ["Creative & Office", "Media"],
     "screenshots": [
       "store/screenshots/deck.png",
       "store/screenshots/effin.png",
       "store/screenshots/kilt.png",
-      "store/screenshots/cosmique.png",
+      "store/screenshots/getintherobot.png",
       "store/screenshots/hollyjolly.png",
-      "store/screenshots/nastro.png"
+      "store/screenshots/pazziate.png"
     ],
     "icon": "store/icon.png",
     "license": "GPL-3.0-only",

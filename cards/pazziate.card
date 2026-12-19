@@ -1,0 +1,17 @@
+# PAZZIATE PAZZIÀ PAZZIATATÀ (instruments/pazziate): made by tools/card.py from its instrument.json and README
+title = PAZZIATE PAZZIA PAZZIATATA
+short = PAZZIATE
+by = Emuwave
+kind = STREET BAND
+accent = #5aaaeb
+blurb = A Neapolitan street band on your keys: you play the tune on mandolin, voice or accordion, the band plays around you.
+page = EDIT THE VOICE | CHITARRA | SECONDA | TAMMORRA | PAZZIA
+page = SEQ STYLE | CHITARRA | SECONDA | TAMMORRA | PAZZIA
+page = LFO MINOR/MAJOR | CHITARRA | SECONDA | TAMMORRA | PAZZIA
+page = FX THE PLACE | CHITARRA | SECONDA | TAMMORRA | PAZZIA
+page = ARP GIRO/A MANO | CHITARRA | SECONDA | TAMMORRA | PAZZIA
+page = ENV HOLD | CHITARRA | SECONDA | TAMMORRA | PAZZIA
+spin = STYLE | TEMPO | SCENE
+play = THE BAND
+rec = FINALE
+sel = PAZZIATA

@@ -31,3 +31,12 @@
 [submodule "instruments/nastro"]
 	path = instruments/nastro
 	url = https://github.com/Santein/fm1-nastro
+[submodule "instruments/getintherobot"]
+	path = instruments/getintherobot
+	url = https://github.com/Santein/fm1-getintherobot
+[submodule "instruments/pazziate"]
+	path = instruments/pazziate
+	url = https://github.com/Santein/fm1-pazziate
+[submodule "instruments/damnfine"]
+	path = instruments/damnfine
+	url = https://github.com/Santein/fm1-damnfine

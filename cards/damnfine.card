@@ -1,0 +1,17 @@
+# A DAMN FINE CUP OF SYNTHS (instruments/damnfine): made by tools/card.py from its instrument.json and README
+title = A DAMN FINE CUP OF SYNTHS
+short = DAMN FINE
+by = Emuwave
+kind = A SMALL-TOWN DREAM
+accent = #c8221e
+blurb = An unofficial fan tribute to the mood of Twin Peaks: thirteen rooms, each its own instrument, a dream pad under every chord, a band.
+page = EDIT ROOM | ROOM | TONE | ATTACK | RELEASE
+page = GLO DREAM | DREAM | DRIFT | SHIMMER | SWELL
+page = ENV BASS | BASS | LINE | TONE | DECAY
+page = LFO MOTION | TREMOLO | RATE | VIBRATO | FLICKER
+page = FX FX | REVERB | ECHO | TAPE | AIR
+page = SEQ BEAT | TEMPO | DRUMS | KIT | PICK
+spin = BASS LINE | TONE | ROOM
+play = BAND
+rec = HOLD
+sel = EVENT

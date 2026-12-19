@@ -1,0 +1,17 @@
+# GET IN THE ROBOT, SHINJI (instruments/getintherobot): made by tools/card.py from its instrument.json and README
+title = GET IN THE ROBOT, SHINJI
+short = ROBOT
+by = Emuwave
+kind = GIANT-ROBOT SYNTHESIZER
+accent = #ff7600
+blurb = A giant-robot synthesizer about getting a scared kid into the cockpit.
+page = EDIT SYNC | SYNC | TONE | PILOT | RESO
+page = GLO MACHINE | BRASS | SERVO | HYDRAULIC | DETUNE
+page = ENV MOTION | ATTACK | RELEASE | VIBRATO | GLIDE
+page = LFO BERSERK | DRIVE | ROAR | SCREAM | OVERSHOOT
+page = FX HANGAR | SPACE | MIX | SFX | VOLUME
+page = SEQ BEAT | BEAT | TEMPO | LEVEL | BATTERY
+spin = SYNC | TONE | SOUND
+play = BEAT
+rec = HOLD
+sel = BOARD

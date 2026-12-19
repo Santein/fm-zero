@@ -12,8 +12,8 @@ from PIL import Image
 ZW = Path(__file__).resolve().parent.parent
 CHECK = ZW / "build/check"
 # what the store shows, in order: the deck, then synths each showing something else
-SHOTS = [("deck", "deck.png"), ("effin", "effin/amp.png"), ("cosmique", "cosmique/page.png"),
-         ("kilt", "kilt/keys.png"), ("hollyjolly", "hollyjolly/chord.png"), ("nastro", "nastro/chord.png")]
+SHOTS = [("deck", "deck.png"), ("effin", "effin/amp.png"), ("getintherobot", "getintherobot/chord.png"),
+         ("kilt", "kilt/keys.png"), ("hollyjolly", "hollyjolly/chord.png"), ("pazziate", "pazziate/chord.png")]
 
 
 def main():
