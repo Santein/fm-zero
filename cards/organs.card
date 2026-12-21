@@ -1,0 +1,17 @@
+# ORGANS IMPLANT (instruments/organs): made by tools/card.py from its instrument.json and README
+title = ORGANS IMPLANT
+by = Emuwave
+kind = ORGAN TRANSPLANT
+accent = #e0463c
+blurb = Ten organs, each transplanted into an organ of the body: a tonewheel in the heart, a cathedral in the lungs, a steam calliope in the stomach.
+page = EDIT STOPS LOW | 16' | 8' | 5 1/3' | 4'
+page = GLO STOPS HIGH | 2 2/3' | 2' | 1 3/5' | 1'
+page = ENV VOICE | ATTACK | RELEASE | CHIFF | PERC
+page = LFO MOTION | VIBRATO | RATE | ROTOR | ENSEMBLE
+page = FX ROOM | REVERB | SIZE | DRIVE | TONE
+page = SEQ RHYTHM | RHYTHM | TEMPO | DRUMS | WIND
+page = ARP NEXT RHYTHM | RHYTHM | TEMPO | DRUMS | WIND
+spin = TRANSPLANT | SWELL | ORGAN
+play = RHYTHM
+rec = HOLD
+sel = ROTOR

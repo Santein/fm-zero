@@ -40,3 +40,6 @@
 [submodule "instruments/damnfine"]
 	path = instruments/damnfine
 	url = https://github.com/Santein/fm1-damnfine
+[submodule "instruments/organs"]
+	path = instruments/organs
+	url = https://github.com/Santein/fm1-organs

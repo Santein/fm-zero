@@ -4,7 +4,7 @@
 
 <h1 align="center">FM-Zero</h1>
 
-<p align="center"><b>Thirteen synthesizers in your pocket: the M-VAVE FM-1's synths, running natively on the M5Stack CardputerZero and played from its own keyboard.</b></p>
+<p align="center"><b>Fourteen synthesizers in your pocket: the M-VAVE FM-1's synths, running natively on the M5Stack CardputerZero and played from its own keyboard.</b></p>
 
 <p align="center">
   <a href="https://github.com/Santein/fm-zero/releases/latest"><b>⬇ Download for the CardputerZero</b></a> ·
@@ -16,7 +16,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0--only-blue" alt="Licence: GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/runs%20on-CardputerZero%20(Debian%2C%20arm64)-ff5a28" alt="Runs on the CardputerZero">
-  <img src="https://img.shields.io/badge/synths-13-e8333a" alt="Thirteen synths">
+  <img src="https://img.shields.io/badge/synths-14-e8333a" alt="Fourteen synths">
   <img src="https://img.shields.io/badge/simulator-macOS%20%C2%B7%20Linux%20(SDL3)-black" alt="Simulator on macOS and Linux">
 </p>
 
@@ -132,7 +132,7 @@ so it opens the next time as you left it.
 
 ## The synths
 
-Thirteen instruments, all made for [Emuwave](https://github.com/Santein/emuwave) and each in its own repository, built
+Fourteen instruments, all made for [Emuwave](https://github.com/Santein/emuwave) and each in its own repository, built
 here from it (`instruments/`, as submodules). The middle columns say what the FM-1's PLAY, REC and SEL do in each,
 on `SPACE`, `BACKSPACE` and `TAB`.
 
@@ -148,6 +148,7 @@ on `SPACE`, `BACKSPACE` and `TAB`.
 | **[KILT](https://github.com/Santein/fm1-kilt)** | The Highland bagpipes: a bright, nasal chanter (or up to four pipers) over two tenor drones and a bass drone | drums | | | 15% |
 | **[LA DISCO GIGIQUE](https://github.com/Santein/fm1-gigique)** | An Italodisco machine: a six-voice supersaw polysynth, an AUTO BASS that runs octaves under your chords, and the drums | drums | hold | | 14% |
 | **[NASTRO](https://github.com/Santein/fm1-nastro)** | A tape-loop instrument: a 1970s reel-to-reel deck that records what you play into a loop of tape, and lets it wear | motor | record, overdub | half speed | 8% |
+| **[ORGANS IMPLANT](https://github.com/Santein/fm1-organs)** | Ten organs, each transplanted into an organ of the body: a tonewheel in the heart, a cathedral in the lungs, a steam calliope in the stomach | rhythm box | hold | the speaker, slow or fast | 9% |
 | **[PAZZIATE PAZZIÀ PAZZIATATÀ](https://github.com/Santein/fm1-pazziate)** | A Neapolitan street band: you play the tune on mandolin, voice or accordion, the band plays around you | the band | finale | pazziata: faster and faster | 11% |
 | **[ROBOTIQUE](https://github.com/Santein/fm1-robotique)** | A French-touch robot synth: a six-voice Juno through one big filter, a talk box that sings U O A E I, and the pump | beat | hold | | 6% |
 | **[TOKYO TWILIGHT](https://github.com/Santein/fm1-citypop)** | A Japanese City Pop machine: an eight-voice FM electric piano in the DX manner, with an analog layer for brass | drums | hold | tom fill | 10% |
@@ -156,7 +157,7 @@ on `SPACE`, `BACKSPACE` and `TAB`.
 beat, measured on the device. Even the heaviest leaves the other three cores, and most of the first, free.
 
 <p align="center">
-  <img src="docs/media/synths.png" width="860" alt="The thirteen synths on FM-Zero, each with a chord held: their own screens on the left, their stubs on the right in their own colours">
+  <img src="docs/media/synths.png" width="860" alt="The fourteen synths on FM-Zero, each with a chord held: their own screens on the left, their stubs on the right in their own colours">
 </p>
 
 More are coming: the other Emuwave instruments as their repositories come out, then the synths of fm1-dock's catalog.
@@ -229,7 +230,7 @@ play = BOOST                                          and what PLAY, REC, SAVE a
 ## Status
 
 Played on a CardputerZero (Debian 13, kernel 6.18), from its launcher: screen, speaker and keyboard as `plat_cp0.c`
-expects, all thirteen synths measured there. Checked headless in macOS and in arm64 Linux, and in the simulator. EFFIN
+expects, all fourteen synths measured there. Checked headless in macOS and in arm64 Linux, and in the simulator. EFFIN
 GUITARS was compared with the FM-1's own firmware in Emuwave's emulator: the same partials, the same spectrum.
 
 Not tried yet: a MIDI keyboard plugged into the CardputerZero (the synths understand MIDI; FM-Zero does not listen
