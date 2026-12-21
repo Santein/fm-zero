@@ -6,7 +6,7 @@
 #                        the card's screens
 # A synth is instruments/<id>/ (an fm1-dock module's sources, its own repository as a submodule) with cards/<id>.card
 # beside it. local/<id>/ (not in git: tools/local.sh) is the same for a synth whose repository is not out yet.
-VERSION := 0.4.1
+VERSION := 0.5.0
 SYNTHS  := $(sort $(notdir $(patsubst %/,%,$(dir $(wildcard instruments/*/*.c local/*/*.c)))))
 srcdir   = $(if $(wildcard instruments/$(1)/*.c),instruments/$(1),local/$(1))
 PLAT    ?= sim
