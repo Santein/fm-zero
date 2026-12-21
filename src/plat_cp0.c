@@ -2,13 +2,19 @@
 /* FM-Zero on the CardputerZero (Linux on its Raspberry Pi CM0): the screen through fbdev (/dev/fb0, the ST7789's
  * 320 x 170; 16 or 32 bits a pixel, either way round), the keyboard through evdev (every input device with letter
  * keys), the sound through ALSA from a thread of its own, 256 frames a period as the FM-1 renders them.
+ * Through PipeWire (the CardputerZero's "default"), FM-Zero asks for a graph of 512 frames while it plays: the
+ * launcher's own stream keeps PipeWire at 128 (2.7 ms), and measured on a busy device with another program playing
+ * that lost the output 4 to 15 times as many cycles (+8 ms of latency). The sound thread is made realtime, at a
+ * priority the launcher's limit allows, else through RealtimeKit.
  *
  * FM-Zero is meant to be started by the launcher (APPLaunch), which shares the keyboard with the program it starts
  * and pauses itself meanwhile: then the keyboard is not grabbed. Started any other way (over ssh), the launcher would
  * go on behind it, taking the keys too and, seeing none, turning the screen off: FMZERO_GRAB=1 grabs the keyboard,
  * and either way the backlight is kept on while FM-Zero runs and put back as it was when it ends.
  *   FMZERO_FB=/dev/fbN       another framebuffer        FMZERO_PCM=hw:0,0   another ALSA device
- *   FMZERO_KEYS=1            print every key code read (to learn a keyboard)    FMZERO_GRAB=1   grab it */
+ *   FMZERO_KEYS=1            print every key code read (to learn a keyboard)    FMZERO_GRAB=1   grab it
+ *   FMZERO_PERIOD=256        frames written at a time   FMZERO_BUFFER=1024  frames buffered (more: safer, later)
+ *   FMZERO_QUANTUM=512       PipeWire's graph while FM-Zero plays (0: as it is)   PIPEWIRE_ALSA set: left alone */
 #include <alsa/asoundlib.h>
 #include <dirent.h>
 #include <errno.h>
@@ -17,11 +23,15 @@
 #include <linux/input.h>
 #include <pthread.h>
 #include <sched.h>
+#include <spawn.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
+#include <sys/resource.h>
+#include <sys/syscall.h>
+#include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
 #include "zw.h"
@@ -234,32 +244,78 @@ int plat_poll(int *key, int *down)
 /* ---- the sound */
 static plat_audio_fn pull;
 static snd_pcm_t *pcm;
+static snd_pcm_uframes_t period = ZW_BLOCK, buffer = ZW_BLOCK * 4;
+
+/* realtime for the calling thread: SCHED_FIFO if this user may, else asked of RealtimeKit over D-Bus (busctl, so
+ * nothing more to link), which grants it to a program started from the CardputerZero's own session. RealtimeKit
+ * wants a limit on the CPU time a realtime thread may take without sleeping: the sound thread sleeps every period. */
+static const char *realtime(void)
+{
+    struct sched_param sp = {.sched_priority = 10};
+    struct rlimit rl = {200000, 200000};                  /* microseconds, RealtimeKit's own maximum */
+    char pid[24], tid[24], prio[8];
+    char *argv[] = {"busctl", "--system", "--quiet", "call", "org.freedesktop.RealtimeKit1", "/org/freedesktop/RealtimeKit1",
+                    "org.freedesktop.RealtimeKit1", "MakeThreadRealtimeWithPID", "ttu", pid, tid, prio, 0};
+    extern char **environ;
+    pid_t child;
+    int status;
+    if (!pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp))
+        return "realtime";
+    setrlimit(RLIMIT_RTTIME, &rl);
+    snprintf(pid, sizeof pid, "%ld", (long)getpid());
+    snprintf(tid, sizeof tid, "%ld", (long)syscall(SYS_gettid));
+    snprintf(prio, sizeof prio, "%d", sp.sched_priority);
+    if (posix_spawnp(&child, "busctl", 0, 0, argv, environ) || waitpid(child, &status, 0) != child ||
+        !WIFEXITED(status) || WEXITSTATUS(status))
+        return "not realtime (RealtimeKit refused)";
+    return "realtime (RealtimeKit)";
+}
 
 static void *audio_thread(void *arg)
 {
-    static int16_t buf[ZW_BLOCK * 2];
-    struct sched_param sp = {.sched_priority = 50};
+    static int16_t buf[ZW_BLOCK * 16 * 2];
+    unsigned underruns = 0;
+    uint32_t told = 0;
     (void)arg;
-    pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp);   /* (if this user may: else as it is) */
+    fprintf(stderr, "fm-zero: sound thread %s\n", realtime());
     for (;;) {
         snd_pcm_sframes_t r;
-        pull(buf, ZW_BLOCK);
-        r = snd_pcm_writei(pcm, buf, ZW_BLOCK);
-        if (r < 0)
+        pull(buf, (uint32_t)period);
+        r = snd_pcm_writei(pcm, buf, period);
+        if (r < 0) {
+            if (r == -EPIPE && (++underruns == 1 || plat_ms() - told > 5000u)) {
+                fprintf(stderr, "fm-zero: sound underruns: %u\n", underruns);
+                told = plat_ms();
+            }
             snd_pcm_recover(pcm, (int)r, 1);
+        }
     }
     return 0;
+}
+
+static unsigned long frames_env(const char *name, unsigned long dflt, unsigned long lo, unsigned long hi)
+{
+    const char *v = getenv(name);
+    unsigned long n = v ? strtoul(v, 0, 10) : dflt;
+    return n < lo ? lo : n > hi ? hi : n;
 }
 
 int plat_audio(plat_audio_fn fn)
 {
     const char *dev = getenv("FMZERO_PCM") ? getenv("FMZERO_PCM") : "default";
     snd_pcm_hw_params_t *hw;
-    snd_pcm_uframes_t period = ZW_BLOCK, buffer = ZW_BLOCK * 4;
     unsigned rate = ZW_FS;
     pthread_t t;
     int err;
+    unsigned long quantum = frames_env("FMZERO_QUANTUM", 512, 0, 8192);
     pull = fn;
+    if (quantum && !getenv("PIPEWIRE_ALSA")) {          /* read by PipeWire's ALSA plugin as the stream's properties */
+        char props[64];
+        snprintf(props, sizeof props, "{ node.force-quantum = %lu }", quantum);
+        setenv("PIPEWIRE_ALSA", props, 0);
+    }
+    period = frames_env("FMZERO_PERIOD", period, 64, ZW_BLOCK * 16);
+    buffer = frames_env("FMZERO_BUFFER", buffer, period * 2, period * 16);
     if ((err = snd_pcm_open(&pcm, dev, SND_PCM_STREAM_PLAYBACK, 0)) < 0) {
         fprintf(stderr, "fm-zero: ALSA %s: %s\n", dev, snd_strerror(err));
         return -1;
@@ -276,6 +332,8 @@ int plat_audio(plat_audio_fn fn)
         fprintf(stderr, "fm-zero: ALSA %s: %s\n", dev, snd_strerror(err));
         return -1;
     }
+    if (period > ZW_BLOCK * 16)                          /* what the device granted, not more than the thread holds */
+        period = ZW_BLOCK * 16;
     fprintf(stderr, "fm-zero: sound on %s, %u Hz, %lu frames a period, %lu buffered\n", dev, rate,
             (unsigned long)period, (unsigned long)buffer);
     return pthread_create(&t, 0, audio_thread, 0);

@@ -1,6 +1,6 @@
 {
   "package_name": "fm-zero",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "app_name": "FM-Zero",
   "bin_name": "fm-zero",
   "description": "Thirteen synthesizers made for the M-VAVE FM-1, running natively on the CardputerZero.",
