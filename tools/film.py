@@ -117,11 +117,30 @@ SHOTS = [
      ["1500 tap TAB"] + play("C - - G - - E - c - -", 3000, 220) + ["6200 tap TAB"]),
     ("nastro", "BACKSPACE", "RECORDS A LOOP OF TAPE",
      ["1500 tap BKSP"] + play("C E G c G E", 1700, 300) + ["3700 tap BKSP"] + play("- - - d - c", 4200, 300)),
+    ("bollicine", "TAB", "POURS THE WATER: THE NOTE SINKS",
+     play("C E G c", 2500, 220) + chord("C G c", 3700, 7600) + ["5400 down TAB", "6900 up TAB"]),
+    ("ibiscus", "C + A", "HOLD A CHORD KEY, PRESS ONE NOTE",
+     ["2000 tap ALT"] + [f"2500 down {k}" for k in ("C", "SPACE", "BKSP")] + chord("C", 2600, 4300) + chord("F", 4500, 6100)
+     + chord("G", 6300, 7900) + [f"8000 up {k}" for k in ("BKSP", "SPACE", "C")]),
+    ("herosjourney", "SPACE", "THE BAND STRIKES UP",
+     ["1500 tap SPACE"] + play("D F G A - G F E D - - -", 2800, 340)),
+    ("walkoflife", "A D G", "A CHORD, AND THE GARDEN WALKS IT",
+     ["1500 tap CTRL", "2000 tap CTRL"] + chord("C E G", 2300, 8300)),
+    ("continue", "9  0", "THE NEXT WORLD, THE NEXT TUNE",
+     ["1500 tap SPACE", "5200 tap 0"] + chord("C E G", 6200, 8600)),
+    ("organs", "9  0", "THE NEXT ORGAN, PLEASE",
+     ["1500 tap SPACE"] + chord("C G c", 2300, 4600) + ["2900 tap TAB", "4900 tap 0", "5200 tap 0"] + chord("C E G", 5500, 8000)),
+    ("pazziate", "SPACE", "THE BAND PLAYS AROUND YOU",
+     ["1500 tap SPACE", "2200 tap SPACE"] + play("A c E - D# E - c B - A - - -", 3000, 300)),
+    ("damnfine", "A F H", "A CHORD, AND A DREAM UNDER IT",
+     chord("C F A", 2500, 5400) + chord("C E G", 5600, 8500)),
+    ("getintherobot", "SPACE", "PLAY: THE SYNTH LAUNCHES",
+     ["2500 tap SPACE"] + chord("C D# G", 3000, 5200) + chord("C F G#", 5400, 7800)),
 ]
 LEAD_IN = 1500          # the synth's own opening plays this much longer before the first key (all times above move)
 TAIL = 2600             # and the last note rings this long before the scene ends
 DECK = [("< >", "THE DECK: PICK A SYNTH. ENTER PLAYS IT")]
-DEAL = 1000             # a card on the deck, shown this long
+DEAL = 800              # a card on the deck, shown this long
 FADE = 15               # frames of fade, in and out of every scene
 
 
