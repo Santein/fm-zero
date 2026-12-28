@@ -55,3 +55,6 @@
 [submodule "instruments/continue"]
 	path = instruments/continue
 	url = https://github.com/Santein/fm1-continue
+[submodule "instruments/bollicine"]
+	path = instruments/bollicine
+	url = https://github.com/Santein/fm1-bollicine

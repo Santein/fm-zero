@@ -139,16 +139,16 @@ on `SPACE`, `BACKSPACE` and `TAB`.
 | Synth | What it is | `SPACE` | `BACKSPACE` | `TAB` | One core |
 | --- | --- | --- | --- | --- | --- |
 | **[A DAMN FINE CUP OF SYNTHS](https://github.com/Santein/fm1-damnfine)** | An unofficial fan tribute to the mood of Twin Peaks: thirteen rooms, each its own instrument, a dream pad under every chord, a band | band | hold | the room's event | 16% |
-| **[BOLLICINE](https://github.com/Santein/emuwave/tree/main/instruments/bollicine)** | A table of glasses: tap for the clink of a spoon, hold and the rim sings; a whisky tumbler whose ice cube slides back with a clack, champagne, bottles, a chandelier | beat | loop | pours water in: the pitch bends down | |
+| **[BOLLICINE](https://github.com/Santein/fm1-bollicine)** | A table of glasses: tap for the clink of a spoon, hold and the rim sings; a whisky tumbler whose ice cube slides back with a clack, champagne, bottles, a chandelier | beat | loop | pours water in: the pitch bends down | 8% |
 | **[CARPENTERIAN](https://github.com/Santein/fm1-carpenterian)** | A night synthesizer in the manner of the one-man horror and action scores of the late seventies and eighties | drums | hold | | 12% |
-| **[CONTINUE?](https://github.com/Santein/fm1-continue)** | A chiptune instrument: two pulses, a 4-bit bass and noise drums, played live or looped over two bars, in eight worlds, with a game if you want one | loop | record | upside down | |
+| **[CONTINUE?](https://github.com/Santein/fm1-continue)** | A chiptune instrument: two pulses, a 4-bit bass and noise drums, played live or looped over two bars, in eight worlds, with a game if you want one | loop | record | upside down | 2% |
 | **[COSMIQUE](https://github.com/Santein/fm1-cosmique)** | A space disco machine: a string machine and a sequenced bass sent into orbit | drums | hold | liftoff | 13% |
 | **[EFFIN GUITARS](https://github.com/Santein/fm1-effin)** | An electric guitar: six plucked strings, real pickups, a pedalboard, a two-stage amp and a cab. Twelve styles, clean to heavy metal | boost | palm mute | tap tempo | 12% |
 | **[GET IN THE ROBOT, SHINJI](https://github.com/Santein/fm1-getintherobot)** | A giant-robot synthesizer: one dial, SYNC, takes it from a lonely cello to brassy marching saws to a berserk roar | beat | hold | boarding | 11% |
 | **[HARDER BETTER FARTER STRONGER](https://github.com/Santein/fm1-farter)** | A fart synthesizer: every fart played, none sampled. Cheeks, pressure, juice and a room, and a beat to fart along to | beat | | let one rip | 16% |
-| **[HERO'S JOURNEY](https://github.com/Santein/fm1-herosjourney)** | Medieval music in twelve illuminated stages: lute, horn, harp, monks, hurdy-gurdy, bagpipes, bells, and a minstrel who improvises | the band | hold | drone | |
+| **[HERO'S JOURNEY](https://github.com/Santein/fm1-herosjourney)** | Medieval music in twelve illuminated stages: lute, horn, harp, monks, hurdy-gurdy, bagpipes, bells, and a minstrel who improvises | the band | hold | drone | 4% |
 | **[HOLLY JOLLY XMAS](https://github.com/Santein/fm1-hollyjolly)** | A machine to write Christmas songs on: an eight-voice orchestra, a bass line, a top voice, sleigh bells and snow | drums | hold | magic | 13% |
-| **[IBISCUS](https://github.com/Santein/fm1-ibiscus)** | Chords with one finger, a voicing dial, strums, arpeggios and patterns, a bass that follows, beats and a looper ([its keys](#ibiscus-keys)) | maj7 | 9 | key mode | |
+| **[IBISCUS](https://github.com/Santein/fm1-ibiscus)** | Chords with one finger, a voicing dial, strums, arpeggios and patterns, a bass that follows, beats and a looper ([its keys](#ibiscus-keys)) | maj7 | 9 | key mode | 7% |
 | **[KILT](https://github.com/Santein/fm1-kilt)** | The Highland bagpipes: a bright, nasal chanter (or up to four pipers) over two tenor drones and a bass drone | drums | | | 15% |
 | **[LA DISCO GIGIQUE](https://github.com/Santein/fm1-gigique)** | An Italodisco machine: a six-voice supersaw polysynth, an AUTO BASS that runs octaves under your chords, and the drums | drums | hold | | 14% |
 | **[NASTRO](https://github.com/Santein/fm1-nastro)** | A tape-loop instrument: a 1970s reel-to-reel deck that records what you play into a loop of tape, and lets it wear | motor | record, overdub | half speed | 8% |
@@ -156,10 +156,11 @@ on `SPACE`, `BACKSPACE` and `TAB`.
 | **[PAZZIATE PAZZIÀ PAZZIATATÀ](https://github.com/Santein/fm1-pazziate)** | A Neapolitan street band: you play the tune on mandolin, voice or accordion, the band plays around you | the band | finale | pazziata: faster and faster | 11% |
 | **[ROBOTIQUE](https://github.com/Santein/fm1-robotique)** | A French-touch robot synth: a six-voice Juno through one big filter, a talk box that sings U O A E I, and the pump | beat | hold | | 6% |
 | **[TOKYO TWILIGHT](https://github.com/Santein/fm1-citypop)** | A Japanese City Pop machine: an eight-voice FM electric piano in the DX manner, with an analog layer for brass | drums | hold | tom fill | 10% |
-| **[WALK OF LIFE](https://github.com/Santein/fm1-walkoflife)** | A generative garden: four walkers play loops that slowly change by themselves; you set the harmony (`CTRL` first, the keys under middle C) and steer | walk | freeze | leap | |
+| **[WALK OF LIFE](https://github.com/Santein/fm1-walkoflife)** | A generative garden: four walkers play loops that slowly change by themselves; you set the harmony (`CTRL` first, the keys under middle C) and steer | walk | freeze | leap | 10% |
 
 *One core*: how much of one of the CardputerZero's four cores each synth takes to play a six-note chord over its
-beat, measured on the device with FM-Zero 0.5.0. The five without a figure came in 0.6.0 and are not measured yet.
+beat, measured on the device with FM-Zero 0.5.0. BOLLICINE, CONTINUE?, HERO'S JOURNEY, IBISCUS and WALK OF LIFE came in
+0.6.0: theirs is the time the device takes to render the same thing without playing it.
 Even the heaviest leaves the other three cores, and most of the first, free.
 
 ### IBISCUS' keys
