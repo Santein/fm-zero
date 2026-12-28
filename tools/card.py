@@ -46,6 +46,42 @@ EXTRA = {
                            "FX THE PLACE | CHITARRA | SECONDA | TAMMORRA | PAZZIA",
                            "ARP GIRO/A MANO | CHITARRA | SECONDA | TAMMORRA | PAZZIA",
                            "ENV HOLD | CHITARRA | SECONDA | TAMMORRA | PAZZIA"]},
+    "herosjourney": {"short": "JOURNEY", "kind": "MEDIEVAL MUSIC", "blurb": "Medieval music in twelve illuminated stages: lute, horn, harp, monks, hurdy-gurdy, bagpipes, bells, and a minstrel who improvises.", "spin": "BEAST | BREATH | STAGE", "play": "THE BAND", "rec": "HOLD", "sel": "DRONE",
+               "pages": ["EDIT VOICE | TONE | ATTACK | RELEASE | VIBRATO",
+                         "ENV GRACES | GRACE | OFTEN | SPEED | BREATH",
+                         "GLO MODE | MODE | FINALIS | KEYS | TUNING",
+                         "LFO ORGANUM | ORGANUM | VOICES | CANON | C.LEVEL",
+                         "FX ABBEY | ABBEY | DRONE | D.LEVEL | BUZZ",
+                         "SEQ DANCE | DANCE | TEMPO | DRUMS | BUSY",
+                         "ARP MINSTREL | DANCE | TEMPO | DRUMS | BUSY"]},
+    "bollicine": {"kind": "A TABLE OF GLASSES", "blurb": "A table of glasses: tap for the clink of a spoon, hold and the rim sings. Bend and the water pours in; let go and the ice cube clacks.", "opens": 1, "spin": "WATER | RUB | SOUND", "play": "BEAT", "rec": "LOOP", "sel": "POUR",
+               "pages": ["HOME GLASS | HIT | RUB | RING | TONE",
+                         "EDIT RIM | SWELL | AFTER | RELEASE | FINGER",
+                         "LFO WATER | BEND | POUR | SLOSH | DRIPS",
+                         "ENV ICE | ICE | SIZE | SWIRL | CLACK",
+                         "FX ROOM | ROOM | SIZE | ECHO | CHORUS",
+                         "SEQ BEAT | BEAT | TEMPO | VOLUME | SWING",
+                         "ARP ARP | ARP | RATE | OCTAVES | GATE"]},
+    "ibiscus": {"kind": "ONE-FINGER CHORDS", "blurb": "Chords with one finger: hold a chord key, press a note. A voicing dial, strums, arpeggios, patterns, a bass that follows, beats, a looper.", "spin": "BASS VOICING | VOICING | SOUND", "play": "MAJ7", "rec": "9", "sel": "KEY MODE", "oct": "LOOP | BEAT",
+               "pages": ["ENV DIM",
+                         "LFO MIN",
+                         "EDIT MAJ",
+                         "GLO SUS",
+                         "ARP 6",
+                         "SEQ M7",
+                         "FX NEXT KNOBS"]},
+    "walkoflife": {"kind": "GENERATIVE GARDEN", "blurb": "A generative garden: four walkers play loops that slowly change by themselves. Hold a chord to set the harmony, then steer the walk.", "spin": "SCALE | TEMPO | SCENE", "play": "WALK", "rec": "FREEZE", "sel": "LEAP",
+               "pages": ["EDIT ORCHESTRA | GROWTH | MUTATION | SEASON | WIND",
+                         "FX PLACE | GROWTH | MUTATION | SEASON | WIND",
+                         "ENV HOLD | GROWTH | MUTATION | SEASON | WIND",
+                         "LFO FOOTSTEPS | GROWTH | MUTATION | SEASON | WIND",
+                         "SEQ NEW SEED | GROWTH | MUTATION | SEASON | WIND"]},
+    "continue": {"kind": "CHIPTUNE MACHINE", "blurb": "A chiptune instrument: two pulses, a 4-bit bass and noise drums. Play it live or loop two bars, in eight worlds, with a game if you want.", "spin": "HERO | HERO'S SOUND | WORLD", "play": "LOOP", "rec": "RECORD", "sel": "UPSIDE DOWN",
+               "pages": ["ARP ARPEGGIO | WIDTH | ECHO | GLIDE | TEMPO",
+                         "GLO STAR | WIDTH | ECHO | GLIDE | TEMPO",
+                         "FX UNDO | WIDTH | ECHO | GLIDE | TEMPO",
+                         "EDIT CLEAR | WIDTH | ECHO | GLIDE | TEMPO",
+                         "SEQ GAME | WIDTH | ECHO | GLIDE | TEMPO"]},
 }
 
 
@@ -97,7 +133,7 @@ def main():
              f"accent = {j.get('accent', '#f0c878')}",
              f"blurb = {ex.get('blurb') or first_sentence(desc)}"]
     lines += [f"page = {p}" for p in pages[:7]]
-    for k in ("opens", "spin", "play", "rec", "save", "sel"):
+    for k in ("opens", "spin", "play", "rec", "save", "sel", "oct"):
         if ex.get(k):
             lines.append(f"{k} = {ex[k]}")
     out.write_text("\n".join(lines) + "\n")

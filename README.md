@@ -4,7 +4,7 @@
 
 <h1 align="center">FM-Zero</h1>
 
-<p align="center"><b>Fourteen synthesizers in your pocket: the M-VAVE FM-1's synths, running natively on the M5Stack CardputerZero and played from its own keyboard.</b></p>
+<p align="center"><b>Nineteen synthesizers in your pocket: the M-VAVE FM-1's synths, running natively on the M5Stack CardputerZero and played from its own keyboard.</b></p>
 
 <p align="center">
   <a href="https://github.com/Santein/fm-zero/releases/latest"><b>⬇ Download for the CardputerZero</b></a> ·
@@ -16,7 +16,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0--only-blue" alt="Licence: GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/runs%20on-CardputerZero%20(Debian%2C%20arm64)-ff5a28" alt="Runs on the CardputerZero">
-  <img src="https://img.shields.io/badge/synths-14-e8333a" alt="Fourteen synths">
+  <img src="https://img.shields.io/badge/synths-19-e8333a" alt="Nineteen synths">
   <img src="https://img.shields.io/badge/simulator-macOS%20%C2%B7%20Linux%20(SDL3)-black" alt="Simulator on macOS and Linux">
 </p>
 
@@ -103,7 +103,7 @@ Or copy `dist/fm-zero_<version>_arm64.deb` (from `make deb`) over and `sudo apt 
 FM-Zero opens on **the deck**: one synth a card, with its picture, its name and what it is.
 
 <p align="center">
-  <img src="docs/media/deck.png" width="720" alt="The deck: CARPENTERIAN's card, its screen, its name in orange and what it is">
+  <img src="docs/media/deck.png" width="720" alt="The deck: BOLLICINE's card, its screen, its name in pink and what it is">
 </p>
 
 `LEFT` and `RIGHT` (`FN` + `Z` and `FN` + `C`, or simply `Z` and `C`, or `A` and `D`) deal the next card; `ENTER`
@@ -132,19 +132,23 @@ so it opens the next time as you left it.
 
 ## The synths
 
-Fourteen instruments, all made for [Emuwave](https://github.com/Santein/emuwave) and each in its own repository, built
-here from it (`instruments/`, as submodules). The middle columns say what the FM-1's PLAY, REC and SEL do in each,
+Nineteen instruments, all made for [Emuwave](https://github.com/Santein/emuwave). Each is built here from its own
+repository (`instruments/`, as submodules), except BOLLICINE, whose sources are a copy of Emuwave's until it has one. The middle columns say what the FM-1's PLAY, REC and SEL do in each,
 on `SPACE`, `BACKSPACE` and `TAB`.
 
 | Synth | What it is | `SPACE` | `BACKSPACE` | `TAB` | One core |
 | --- | --- | --- | --- | --- | --- |
 | **[A DAMN FINE CUP OF SYNTHS](https://github.com/Santein/fm1-damnfine)** | An unofficial fan tribute to the mood of Twin Peaks: thirteen rooms, each its own instrument, a dream pad under every chord, a band | band | hold | the room's event | 16% |
+| **[BOLLICINE](https://github.com/Santein/emuwave/tree/main/instruments/bollicine)** | A table of glasses: tap for the clink of a spoon, hold and the rim sings; a whisky tumbler whose ice cube slides back with a clack, champagne, bottles, a chandelier | beat | loop | pours water in: the pitch bends down | |
 | **[CARPENTERIAN](https://github.com/Santein/fm1-carpenterian)** | A night synthesizer in the manner of the one-man horror and action scores of the late seventies and eighties | drums | hold | | 12% |
+| **[CONTINUE?](https://github.com/Santein/fm1-continue)** | A chiptune instrument: two pulses, a 4-bit bass and noise drums, played live or looped over two bars, in eight worlds, with a game if you want one | loop | record | upside down | |
 | **[COSMIQUE](https://github.com/Santein/fm1-cosmique)** | A space disco machine: a string machine and a sequenced bass sent into orbit | drums | hold | liftoff | 13% |
 | **[EFFIN GUITARS](https://github.com/Santein/fm1-effin)** | An electric guitar: six plucked strings, real pickups, a pedalboard, a two-stage amp and a cab. Twelve styles, clean to heavy metal | boost | palm mute | tap tempo | 12% |
 | **[GET IN THE ROBOT, SHINJI](https://github.com/Santein/fm1-getintherobot)** | A giant-robot synthesizer: one dial, SYNC, takes it from a lonely cello to brassy marching saws to a berserk roar | beat | hold | boarding | 11% |
 | **[HARDER BETTER FARTER STRONGER](https://github.com/Santein/fm1-farter)** | A fart synthesizer: every fart played, none sampled. Cheeks, pressure, juice and a room, and a beat to fart along to | beat | | let one rip | 16% |
+| **[HERO'S JOURNEY](https://github.com/Santein/fm1-herosjourney)** | Medieval music in twelve illuminated stages: lute, horn, harp, monks, hurdy-gurdy, bagpipes, bells, and a minstrel who improvises | the band | hold | drone | |
 | **[HOLLY JOLLY XMAS](https://github.com/Santein/fm1-hollyjolly)** | A machine to write Christmas songs on: an eight-voice orchestra, a bass line, a top voice, sleigh bells and snow | drums | hold | magic | 13% |
+| **[IBISCUS](https://github.com/Santein/fm1-ibiscus)** | Chords with one finger, a voicing dial, strums, arpeggios and patterns, a bass that follows, beats and a looper ([its keys](#ibiscus-keys)) | maj7 | 9 | key mode | |
 | **[KILT](https://github.com/Santein/fm1-kilt)** | The Highland bagpipes: a bright, nasal chanter (or up to four pipers) over two tenor drones and a bass drone | drums | | | 15% |
 | **[LA DISCO GIGIQUE](https://github.com/Santein/fm1-gigique)** | An Italodisco machine: a six-voice supersaw polysynth, an AUTO BASS that runs octaves under your chords, and the drums | drums | hold | | 14% |
 | **[NASTRO](https://github.com/Santein/fm1-nastro)** | A tape-loop instrument: a 1970s reel-to-reel deck that records what you play into a loop of tape, and lets it wear | motor | record, overdub | half speed | 8% |
@@ -152,15 +156,33 @@ on `SPACE`, `BACKSPACE` and `TAB`.
 | **[PAZZIATE PAZZIÀ PAZZIATATÀ](https://github.com/Santein/fm1-pazziate)** | A Neapolitan street band: you play the tune on mandolin, voice or accordion, the band plays around you | the band | finale | pazziata: faster and faster | 11% |
 | **[ROBOTIQUE](https://github.com/Santein/fm1-robotique)** | A French-touch robot synth: a six-voice Juno through one big filter, a talk box that sings U O A E I, and the pump | beat | hold | | 6% |
 | **[TOKYO TWILIGHT](https://github.com/Santein/fm1-citypop)** | A Japanese City Pop machine: an eight-voice FM electric piano in the DX manner, with an analog layer for brass | drums | hold | tom fill | 10% |
+| **[WALK OF LIFE](https://github.com/Santein/fm1-walkoflife)** | A generative garden: four walkers play loops that slowly change by themselves; you set the harmony (`CTRL` first, the keys under middle C) and steer | walk | freeze | leap | |
 
 *One core*: how much of one of the CardputerZero's four cores each synth takes to play a six-note chord over its
-beat, measured on the device. Even the heaviest leaves the other three cores, and most of the first, free.
+beat, measured on the device with FM-Zero 0.5.0. The five without a figure came in 0.6.0 and are not measured yet.
+Even the heaviest leaves the other three cores, and most of the first, free.
+
+### IBISCUS' keys
+
+IBISCUS turns the page keys into chord buttons: hold one or more, then press a note, which is the chord's root.
+
+| Keys | What they do |
+| --- | --- |
+| `Z` `X` `C` `V` | DIM, MIN, MAJ, SUS |
+| `B` `N` `SPACE` `BACKSPACE` | add the 6, the minor 7, the major 7, the 9 |
+| `TAB` | KEY mode: every note plays the chord that belongs to the key |
+| `M` | the next page of knobs (their names are on the synth's own screen) |
+| `CTRL` | the loop: record, close it, overdub; held, undo |
+| `ALT` | the beat; held, the chord buttons play drums |
+| `ESC` | the loop plays or stops |
+
+So `C` + `SPACE` + `BACKSPACE`, then `A`, is Cmaj9.
 
 <p align="center">
-  <img src="docs/media/synths.png" width="860" alt="The fourteen synths on FM-Zero, each with a chord held: their own screens on the left, their stubs on the right in their own colours">
+  <img src="docs/media/synths.png" width="860" alt="The nineteen synths on FM-Zero, each with a chord held: their own screens on the left, their stubs on the right in their own colours">
 </p>
 
-More are coming: the other Emuwave instruments as their repositories come out, then the synths of fm1-dock's catalog.
+More are coming: the synths of fm1-dock's catalog.
 How to add one is [below](#adding-a-synth).
 
 ## Building it
@@ -193,7 +215,7 @@ also keeps every frame, 30 a second; `tools/film.py` makes the video at the top 
 | `src/plat_cp0.c` | the CardputerZero: the screen (fbdev), the keyboard (evdev, shared with the launcher), the sound (ALSA, 256-frame periods, on a thread of its own) and the backlight, kept on |
 | `src/plat_sdl.c` | the simulator, on SDL3 |
 | `cards/<synth>.card` | what FM-Zero knows of a synth that its module does not say: its pages and knobs' names, its colour, what its buttons do (`tools/card.py` writes it from the synth's README) |
-| `instruments/<synth>` | the synth's own repository, a submodule |
+| `instruments/<synth>` | the synth's own repository, a submodule (BOLLICINE's: a copy) |
 | `assets/` | the launcher's icon and entry, and `fm-zero-launch`, which the launcher runs |
 | `app-builder.json`, `store/` | the CardputerZero Store's listing: its words, icon and screenshots (`tools/store.py` makes the pictures from `make check`'s) |
 
@@ -225,12 +247,14 @@ opens = 3                                             the page the synth opens o
 page = EDIT GUITAR | PICKUP | PICK | SUSTAIN | MUTE   its button, the page's name, KNOB1 to KNOB4; on Z X C V B N M
 spin = WAH | BEND | STYLE                             what SELECT, ALGORITHM and PRESETS turn
 play = BOOST                                          and what PLAY, REC, SAVE and SEL do
+oct = LOOP | BEAT                                     OCT- and OCT+, where they are not the octave (IBISCUS)
 ```
 
 ## Status
 
 Played on a CardputerZero (Debian 13, kernel 6.18), from its launcher: screen, speaker and keyboard as `plat_cp0.c`
-expects, all fourteen synths measured there. Checked headless in macOS and in arm64 Linux, and in the simulator. EFFIN
+expects, with the fourteen synths of 0.5.0. 0.6.0, with their new versions and five more synths, has been played
+headless and in the simulator, not on the device yet. Checked headless in macOS and in arm64 Linux, and in the simulator. EFFIN
 GUITARS was compared with the FM-1's own firmware in Emuwave's emulator: the same partials, the same spectrum.
 
 Not tried yet: a MIDI keyboard plugged into the CardputerZero (the synths understand MIDI; FM-Zero does not listen

@@ -1,0 +1,15 @@
+# WALK OF LIFE (instruments/walkoflife): made by tools/card.py from its instrument.json and README
+title = WALK OF LIFE
+by = Emuwave
+kind = GENERATIVE GARDEN
+accent = #8fd46a
+blurb = A generative garden: four walkers play loops that slowly change by themselves. Hold a chord to set the harmony, then steer the walk.
+page = EDIT ORCHESTRA | GROWTH | MUTATION | SEASON | WIND
+page = FX PLACE | GROWTH | MUTATION | SEASON | WIND
+page = ENV HOLD | GROWTH | MUTATION | SEASON | WIND
+page = LFO FOOTSTEPS | GROWTH | MUTATION | SEASON | WIND
+page = SEQ NEW SEED | GROWTH | MUTATION | SEASON | WIND
+spin = SCALE | TEMPO | SCENE
+play = WALK
+rec = FREEZE
+sel = LEAP

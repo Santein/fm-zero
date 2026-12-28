@@ -81,6 +81,7 @@ struct card {
     char knob[CARD_PAGES][4][16];               /* each page's KNOB1..4 */
     char spin[3][16];                           /* SELECT, ALGORITHM, PRESETS, named */
     char play[16], rec[16], save[16], sel[16];  /* SPACE, BKSP, ENTER, TAB */
+    char oct[2][16];                            /* CTRL, ALT, where OCT- and OCT+ are not the octave */
     uint16_t thumb[120 * 120];                  /* its screen at half size (cards/<name>.thumb) */
     int has_thumb;
 };

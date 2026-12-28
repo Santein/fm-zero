@@ -11,6 +11,7 @@
  *   opens = 3                   the page the synth opens on, counted from 1 (the first, if not said)
  *   spin = WAH | BEND | STYLE   SELECT, ALGORITHM and PRESETS, named
  *   play, rec, save, sel        what PLAY (SPACE), REC (BKSP), SAVE (ENTER) and SEL (TAB) do in it
+ *   oct = LOOP | BEAT           what OCT- (CTRL) and OCT+ (ALT) do, in a synth where they are not the octave
  * and its screen at half size beside it, <id>.thumb: 120 x 120 RGB565, little-endian (tools/thumb.py). */
 #include <ctype.h>
 #include <dirent.h>
@@ -77,6 +78,7 @@ int card_load(const char *root, const char *id, card_t *c)
         else if (!strcmp(k, "save")) copy(c->save, sizeof c->save, v);
         else if (!strcmp(k, "sel")) copy(c->sel, sizeof c->sel, v);
         else if (!strcmp(k, "spin")) split(v, c->spin, 3);
+        else if (!strcmp(k, "oct")) split(v, c->oct, 2);
         else if (!strcmp(k, "accent") && *v == '#') {
             unsigned long x = strtoul(v + 1, 0, 16);
             c->accent = RGB565((unsigned)(x >> 16 & 255), (unsigned)(x >> 8 & 255), (unsigned)(x & 255));

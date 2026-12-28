@@ -1,0 +1,18 @@
+# IBISCUS (instruments/ibiscus): made by tools/card.py from its instrument.json and README
+title = IBISCUS
+by = Emuwave
+kind = ONE-FINGER CHORDS
+accent = #fac238
+blurb = Chords with one finger: hold a chord key, press a note. A voicing dial, strums, arpeggios, patterns, a bass that follows, beats, a looper.
+page = ENV DIM
+page = LFO MIN
+page = EDIT MAJ
+page = GLO SUS
+page = ARP 6
+page = SEQ M7
+page = FX NEXT KNOBS
+spin = BASS VOICING | VOICING | SOUND
+play = MAJ7
+rec = 9
+sel = KEY MODE
+oct = LOOP | BEAT

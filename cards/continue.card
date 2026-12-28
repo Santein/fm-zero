@@ -1,0 +1,15 @@
+# CONTINUE? (instruments/continue): made by tools/card.py from its instrument.json and README
+title = CONTINUE?
+by = Emuwave
+kind = CHIPTUNE MACHINE
+accent = #fc6c48
+blurb = A chiptune instrument: two pulses, a 4-bit bass and noise drums. Play it live or loop two bars, in eight worlds, with a game if you want.
+page = ARP ARPEGGIO | WIDTH | ECHO | GLIDE | TEMPO
+page = GLO STAR | WIDTH | ECHO | GLIDE | TEMPO
+page = FX UNDO | WIDTH | ECHO | GLIDE | TEMPO
+page = EDIT CLEAR | WIDTH | ECHO | GLIDE | TEMPO
+page = SEQ GAME | WIDTH | ECHO | GLIDE | TEMPO
+spin = HERO | HERO'S SOUND | WORLD
+play = LOOP
+rec = RECORD
+sel = UPSIDE DOWN

@@ -1,0 +1,18 @@
+# BOLLICINE (instruments/bollicine): made by tools/card.py from its instrument.json and README
+title = BOLLICINE
+by = Emuwave
+kind = A TABLE OF GLASSES
+accent = #ff9aa8
+blurb = A table of glasses: tap for the clink of a spoon, hold and the rim sings. Bend and the water pours in; let go and the ice cube clacks.
+page = HOME GLASS | HIT | RUB | RING | TONE
+page = EDIT RIM | SWELL | AFTER | RELEASE | FINGER
+page = LFO WATER | BEND | POUR | SLOSH | DRIPS
+page = ENV ICE | ICE | SIZE | SWIRL | CLACK
+page = FX ROOM | ROOM | SIZE | ECHO | CHORUS
+page = SEQ BEAT | BEAT | TEMPO | VOLUME | SWING
+page = ARP ARP | ARP | RATE | OCTAVES | GATE
+opens = 1
+spin = WATER | RUB | SOUND
+play = BEAT
+rec = LOOP
+sel = POUR

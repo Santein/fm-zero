@@ -348,12 +348,14 @@ void shell_paint(uint16_t *fb, uint32_t ms)
     }
 
     /* the bottom line: the octave, the volume, where the key map is */
-    if (host_flags() & HB_F_PANEL)
+    if (card && card->oct[0][0])
+        snprintf(buf, sizeof buf, "CTRL %.4s ALT %.4s", card->oct[0], card->oct[1]);
+    else if (host_flags() & HB_F_PANEL)
         snprintf(buf, sizeof buf, "CTRL ALT OCT");
     else
         snprintf(buf, sizeof buf, "OCT %+d", oct);
     zd_text(fb, x0, 160, 1, buf, DIM);
-    snprintf(buf, sizeof buf, "FN+H KEYS");
+    snprintf(buf, sizeof buf, card && card->oct[0][0] ? "FN+H" : "FN+H KEYS");
     zd_text(fb, x0 + w - zd_text_w(1, buf), 160, 1, buf, DIM);
 }
 
@@ -397,8 +399,8 @@ static void paint_map(uint16_t *fb, uint16_t accent)
                 case K_SPACE: a = card && card->play[0] ? card->play : "PLAY"; break;
                 case K_BKSP: a = card && card->rec[0] ? card->rec : "REC"; break;
                 case K_ENTER: a = card && card->save[0] ? card->save : "SAVE"; break;
-                case K_CTRL: a = "OCT"; b = "-"; break;
-                case K_ALT: a = "OCT"; b = "+"; break;
+                case K_CTRL: a = card && card->oct[0][0] ? card->oct[0] : "OCT"; b = card && card->oct[0][0] ? "" : "-"; break;
+                case K_ALT: a = card && card->oct[0][0] ? card->oct[1] : "OCT"; b = card && card->oct[0][0] ? "" : "+"; break;
                 case K_SHIFT: a = "FAST"; break;
                 case K_FN: a = "FN"; b = "+H"; bg = accent; fg = INK; break;
                 default: bg = INK; break;

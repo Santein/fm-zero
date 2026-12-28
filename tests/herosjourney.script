@@ -1,0 +1,37 @@
+# HERO'S JOURNEY: its splash, a line on the lute, a page of knobs, the band and the minstrel, other stages, the key map
+2600 shot splash
+3000 tap SPACE
+3300 tap SPACE
+4000 down D
+4300 up D
+4320 down F
+4600 up F
+4620 down G
+5200 shot lute
+5300 up G
+5500 tap V
+5700 tap 2
+5900 shot organum
+9600 tap 0
+9900 tap 0
+10200 tap 0
+10500 tap 0
+11000 tap SPACE
+11200 tap M
+15500 shot band
+15600 tap SPACE
+15700 tap M
+16000 tap 0
+16300 tap 0
+16600 tap 0
+17000 down A
+17030 down D
+17060 down G
+19500 shot ordeal
+19700 up A
+19700 up D
+19700 up G
+20000 tap HELP
+20200 shot keys
+20300 tap HELP
+23000 end

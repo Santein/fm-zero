@@ -1,0 +1,20 @@
+# CONTINUE?: its splash, the first world's song, a chord over it, another hero and world, the key map
+2500 shot splash
+5000 tap SPACE
+8000 down A
+8030 down D
+8060 down G
+8600 shot chord
+9000 up A
+9000 up D
+9000 up G
+9200 tap F2
+9500 tap 0
+14000 shot world
+14200 tap SPACE
+14400 down A
+14800 up A
+15000 tap HELP
+15200 shot keys
+15300 tap HELP
+17000 end

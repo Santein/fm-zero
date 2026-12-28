@@ -43,3 +43,15 @@
 [submodule "instruments/organs"]
 	path = instruments/organs
 	url = https://github.com/Santein/fm1-organs
+[submodule "instruments/herosjourney"]
+	path = instruments/herosjourney
+	url = https://github.com/Santein/fm1-herosjourney
+[submodule "instruments/ibiscus"]
+	path = instruments/ibiscus
+	url = https://github.com/Santein/fm1-ibiscus
+[submodule "instruments/walkoflife"]
+	path = instruments/walkoflife
+	url = https://github.com/Santein/fm1-walkoflife
+[submodule "instruments/continue"]
+	path = instruments/continue
+	url = https://github.com/Santein/fm1-continue

@@ -1,0 +1,18 @@
+# HERO'S JOURNEY (instruments/herosjourney): made by tools/card.py from its instrument.json and README
+title = HERO'S JOURNEY
+short = JOURNEY
+by = Emuwave
+kind = MEDIEVAL MUSIC
+accent = #c8961e
+blurb = Medieval music in twelve illuminated stages: lute, horn, harp, monks, hurdy-gurdy, bagpipes, bells, and a minstrel who improvises.
+page = EDIT VOICE | TONE | ATTACK | RELEASE | VIBRATO
+page = ENV GRACES | GRACE | OFTEN | SPEED | BREATH
+page = GLO MODE | MODE | FINALIS | KEYS | TUNING
+page = LFO ORGANUM | ORGANUM | VOICES | CANON | C.LEVEL
+page = FX ABBEY | ABBEY | DRONE | D.LEVEL | BUZZ
+page = SEQ DANCE | DANCE | TEMPO | DRUMS | BUSY
+page = ARP MINSTREL | DANCE | TEMPO | DRUMS | BUSY
+spin = BEAST | BREATH | STAGE
+play = THE BAND
+rec = HOLD
+sel = DRONE
