@@ -133,7 +133,7 @@ so it opens the next time as you left it.
 ## The synths
 
 Nineteen instruments, all made for [Emuwave](https://github.com/Santein/emuwave). Each is built here from its own
-repository (`instruments/`, as submodules), except BOLLICINE, whose sources are a copy of Emuwave's until it has one. The middle columns say what the FM-1's PLAY, REC and SEL do in each,
+repository (`instruments/`, as submodules). The middle columns say what the FM-1's PLAY, REC and SEL do in each,
 on `SPACE`, `BACKSPACE` and `TAB`.
 
 | Synth | What it is | `SPACE` | `BACKSPACE` | `TAB` | One core |
@@ -216,7 +216,7 @@ also keeps every frame, 30 a second; `tools/film.py` makes the video at the top 
 | `src/plat_cp0.c` | the CardputerZero: the screen (fbdev), the keyboard (evdev, shared with the launcher), the sound (ALSA, 256-frame periods, on a thread of its own) and the backlight, kept on |
 | `src/plat_sdl.c` | the simulator, on SDL3 |
 | `cards/<synth>.card` | what FM-Zero knows of a synth that its module does not say: its pages and knobs' names, its colour, what its buttons do (`tools/card.py` writes it from the synth's README) |
-| `instruments/<synth>` | the synth's own repository, a submodule (BOLLICINE's: a copy) |
+| `instruments/<synth>` | the synth's own repository, a submodule |
 | `assets/` | the launcher's icon and entry, and `fm-zero-launch`, which the launcher runs |
 | `app-builder.json`, `store/` | the CardputerZero Store's listing: its words, icon and screenshots (`tools/store.py` makes the pictures from `make check`'s) |
 
@@ -267,7 +267,8 @@ FM-Zero is GPL-3.0-only ([LICENSE](LICENSE)), made by [Santein](https://github.c
 [fm1-dock](https://github.com/joakimeriksson/fm1-dock) (GPL-3.0-only, Joakim Eriksson and its contributors): its
 module interface, `hb_module.h`, and its drawing and font (`gfx.c` by Leo Kuroshita, Hügelton Instruments; Terminus)
 are what `host.c` gives a module. Each synth keeps its own licence and author, in its own repository under
-`instruments/`.
+`instruments/`. BOLLICINE's singing wine glasses and its tumbler with the ice cube were an idea by
+[u/MixAnalytic](https://www.reddit.com/user/MixAnalytic/).
 
 "M-VAVE" and "FM-1" are M-VAVE's names; "M5Stack" and "CardputerZero" are M5Stack's. FM-Zero is not affiliated with,
 made or endorsed by either.
